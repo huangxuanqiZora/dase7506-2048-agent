@@ -1,9 +1,0 @@
-gymnasium-2048==0.1.2
-numpy==2.5.5
-torch==2.15.0
-stable-baselines3==2.9.2
-sb3-contrib==2.9.2
-matplotlib==3.11.2
-
-# The env's package also pulls in gymnasium and pygame.
-# Python 3.12 is recommended (tested on Windows 11, CPU only).
