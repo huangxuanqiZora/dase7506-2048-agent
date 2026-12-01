@@ -290,8 +290,24 @@ move, so a 10-game evaluation takes roughly 20-60 minutes depending on how long
 the games last.
 
 > Note: full-episode RL (GRPO/PPO) for a 0.5B model is not practical on CPU.
-> The supported LLM route is LoRA SFT; a single-step RLVR pilot can be added on
-> top if needed.
+> Use a GPU for the DAgger + RL stages below.
+
+### 7. Kaggle GPU post-training (SFT → DAgger → RLVR)
+
+On a GPU (e.g. Kaggle T4 x2), the whole LLM post-training pipeline runs in one
+script:
+
+```bash
+git clone https://github.com/huangxuanqiZora/dase7506-2048-agent.git
+cd dase7506-2048-agent
+pip install -q -r requirements.txt -r requirements-llm.txt
+python scripts/kaggle_llm_posttrain.py
+```
+
+It runs SFT (5k examples, 2 epochs), one DAgger round, a 200-step GRPO/RLVR run
+with the real per-move reward, evaluates zero-shot/SFT/DAgger/RL on 10 seeds,
+and writes `/kaggle/working/llm_posttrain.zip` with the adapters and results.
+The individual stages are `src/llm_dagger.py` and `src/llm_rl.py`.
 
 ## Evaluation protocol
 

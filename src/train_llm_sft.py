@@ -94,11 +94,15 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--logging-steps", type=int, default=20)
+    parser.add_argument("--resume-adapter", default=None)
+    parser.add_argument("--fp16", action="store_true")
+    parser.add_argument("--bf16", action="store_true")
+    parser.add_argument("--use-cpu", action="store_true")
     args = parser.parse_args()
 
     torch.set_num_threads(args.threads)
     from transformers import AutoModelForCausalLM, Trainer, TrainingArguments
-    from peft import LoraConfig, get_peft_model
+    from peft import LoraConfig, PeftModel, get_peft_model
 
     from src.llm_common import load_tokenizer
 
@@ -108,15 +112,20 @@ def main() -> None:
 
     model = AutoModelForCausalLM.from_pretrained(args.model_id, dtype=torch.float32)
     model.config.use_cache = False
-    lora = LoraConfig(
-        r=8,
-        lora_alpha=16,
-        lora_dropout=0.05,
-        bias="none",
-        task_type="CAUSAL_LM",
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
-    )
-    model = get_peft_model(model, lora)
+    if args.resume_adapter:
+        from peft import PeftModel as _PeftModel
+
+        model = _PeftModel.from_pretrained(model, args.resume_adapter, is_trainable=True)
+    else:
+        lora = LoraConfig(
+            r=8,
+            lora_alpha=16,
+            lora_dropout=0.05,
+            bias="none",
+            task_type="CAUSAL_LM",
+            target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        )
+        model = get_peft_model(model, lora)
     model.print_trainable_parameters()
 
     out = Path(args.out)
@@ -130,7 +139,9 @@ def main() -> None:
         logging_steps=args.logging_steps,
         save_strategy="no",
         report_to="none",
-        use_cpu=True,
+        use_cpu=args.use_cpu,
+        fp16=args.fp16,
+        bf16=args.bf16,
         remove_unused_columns=False,
         dataloader_num_workers=0,
         warmup_steps=20,

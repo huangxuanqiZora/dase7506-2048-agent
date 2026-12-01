@@ -48,7 +48,12 @@ def load_tokenizer(model_id: str = DEFAULT_MODEL):
     return tok
 
 
-def load_model(model_id: str = DEFAULT_MODEL, adapter: str | Path | None = None, dtype: str = "float32"):
+def load_model(
+    model_id: str = DEFAULT_MODEL,
+    adapter: str | Path | None = None,
+    dtype: str = "float32",
+    device: str = "cpu",
+):
     import torch
     from transformers import AutoModelForCausalLM
 
@@ -58,6 +63,7 @@ def load_model(model_id: str = DEFAULT_MODEL, adapter: str | Path | None = None,
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, str(adapter))
+    model.to(device)
     model.eval()
     return model
 
@@ -74,6 +80,7 @@ def generate_action(
 
     prompt = build_prompt(tokenizer, board_values, mask)
     enc = tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
+    enc = {k: v.to(model.device) for k, v in enc.items()}
     pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
     with torch.no_grad():
         out = model.generate(

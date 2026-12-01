@@ -72,6 +72,7 @@ def main() -> None:
     parser.add_argument("--max-new-tokens", type=int, default=4)
     parser.add_argument("--fallback", choices=["random", "heuristic"], default="random")
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--device", default="cpu")
     parser.add_argument("--tag", required=True)
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
@@ -80,7 +81,7 @@ def main() -> None:
 
     torch.set_num_threads(args.threads)
     tokenizer = load_tokenizer(args.model_id)
-    model = load_model(args.model_id, adapter=args.adapter)
+    model = load_model(args.model_id, adapter=args.adapter, device=args.device)
     fallback = Fallback(mode=args.fallback, seed=args.start_seed)
 
     env = TileEnv(max_steps=args.max_steps)
