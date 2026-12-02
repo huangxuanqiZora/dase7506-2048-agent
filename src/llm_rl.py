@@ -17,6 +17,9 @@ from src.llm_common import load_tokenizer, parse_lenient
 from tile_rl.text import format_messages
 
 
+W_POTENTIAL = 0.01
+
+
 def reward_fn(completions, levels, mask, **kwargs):
     rewards = []
     for completion, lv, m in zip(completions, levels, mask):
@@ -36,7 +39,7 @@ def reward_fn(completions, levels, mask, **kwargs):
             continue
         phi_before = game.evaluate(levels_arr)
         phi_after = game.evaluate(after)
-        rewards.append(float(score) + 0.01 * (phi_after - phi_before))
+        rewards.append(float(score) + W_POTENTIAL * (phi_after - phi_before))
     return rewards
 
 
@@ -74,11 +77,15 @@ def main() -> None:
     parser.add_argument("--num-generations", type=int, default=4)
     parser.add_argument("--max-new-tokens", type=int, default=4)
     parser.add_argument("--lr", type=float, default=1e-5)
+    parser.add_argument("--w-potential", type=float, default=0.01)
+    parser.add_argument("--temperature", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--fp16", action="store_true")
     parser.add_argument("--bf16", action="store_true")
     parser.add_argument("--use-cpu", action="store_true")
     args = parser.parse_args()
+    global W_POTENTIAL
+    W_POTENTIAL = args.w_potential
 
     from transformers import AutoModelForCausalLM
     from peft import PeftModel
@@ -111,7 +118,7 @@ def main() -> None:
         gradient_checkpointing=False,
         use_vllm=False,
         beta=0.0,
-        temperature=1.0,
+        temperature=args.temperature,
         remove_unused_columns=False,
         seed=args.seed,
     )
