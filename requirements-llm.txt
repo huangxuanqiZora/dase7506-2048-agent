@@ -1,0 +1,7 @@
+# Optional extras for the LLM policy (Qwen2.5-0.5B-Instruct + LoRA).
+# Install on top of requirements.txt.
+transformers==5.24.1
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+trl==1.19.0
