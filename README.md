@@ -17,11 +17,6 @@ code is not part of this LLM-only repository.
 |---|---:|---:|---:|---:|
 | Random | 1125.0 | 1080 | 256 | 0% |
 | Greedy | 3301.1 | 3218 | 512 | 0% |
-| Heuristic (1-ply) | 17141.2 | 15960 | 4096 | 26% |
-| Expectimax d1 (teacher) | 19239.6 | 16496 | 4096 | 34% |
-| PPO (score) | 1591.0 | 1450 | 512 | 0% |
-| PPO (shaped) | 1282.6 | 1222 | 256 | 0% |
-| Distilled CNN | 11688.8 | 10794 | 2048 | 10% |
 | **Qwen zero-shot (baseline)** | **2620.4** | 2444 | 512 | 0% |
 | **Qwen final RL** | **4128.6** | **3390** | **1024** | 0% |
 
