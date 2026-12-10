@@ -1,0 +1,35 @@
+{
+  "formula": "1000 * immediate_merge - 4 * S + 5 * E + 20 * C",
+  "S": "sum of absolute adjacent rank differences including empty cells",
+  "E": "sum of ranks of equal adjacent pairs along rows and columns",
+  "C": "max board rank if any maximum is in any corner, else zero",
+  "source": "Project one-step teacher ablation in experiments/distill_benchmark/simple_integer_teacher.json",
+  "temperature": 4.0,
+  "sample_seed": 7,
+  "tie_order": [
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT"
+  ],
+  "dev": {
+    "source_path": "experiments\\distill_inputs\\dev.npz",
+    "source_sha256": "4a3e8cc3d0e87c87d3701ab9295a30b1fd19af60914db2ab0151d7224785582f",
+    "rows": 17081,
+    "rows_by_stage_0_to_6_7_to_8_9_plus": [
+      986,
+      2437,
+      13658
+    ]
+  },
+  "train": {
+    "source_path": "experiments\\distill_inputs\\train.npz",
+    "source_sha256": "a1abda571e09371bd0b25bdd65f427e5eabcbe951b5a8005864e2910b1e59099",
+    "rows": 100000,
+    "rows_by_stage_0_to_6_7_to_8_9_plus": [
+      33334,
+      33333,
+      33333
+    ]
+  }
+}

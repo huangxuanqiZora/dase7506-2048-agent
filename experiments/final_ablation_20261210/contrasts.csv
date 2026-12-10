@@ -1,0 +1,10 @@
+﻿arm,comparison_arm,diff_pp,ci95_low_pp,ci95_high_pp,only_arm_succeeded,only_comparison_succeeded,both_succeeded,neither_succeeded
+released,no_tuples,95.0,91.5,98.0,190,0,0,10
+released,no_row,12.0,6.5,18.0,31,7,159,3
+released,no_gain,2.5,-2.5,7.5,15,10,175,0
+released,no_goal,0.0,0.0,0.0,0,0,190,10
+released,trained_td,4.0,-0.5,8.5,15,7,175,3
+released,previous,64.0,56.49999999999999,71.0,133,5,57,5
+released,feature_sum,4.0,0.5,8.0,11,3,179,7
+trained_td,initial_td,91.0,87.0,94.5,182,0,0,18
+refit_full,refit_no_tuples,95.0,91.5,98.0,190,0,0,10

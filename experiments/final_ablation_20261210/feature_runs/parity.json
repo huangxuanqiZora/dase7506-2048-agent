@@ -1,0 +1,42 @@
+{
+  "boards": 2051,
+  "source": "2048 sampled training boards (rng 10615), two first-goal boards and one terminal",
+  "full_feature_actions_matched": 2051,
+  "terminal_action": -1,
+  "knockout_action_differences_on_probe": {
+    "no_tuples": 773,
+    "no_gain": 10,
+    "no_row": 38,
+    "no_goal": 2
+  },
+  "checkpoint": "results\\models\\reach2048_single\\policy.pt",
+  "checkpoint_sha256": "c5168d81825061e25709b3ba87b1bcce4ff16587bffbb768f0b00092eb4524d6",
+  "qwen_sha256": "2ae7440f5f7b6eee30651e854e9ad403660108c90cb469d08fc8fee3664cf3b0",
+  "td_sha256": "df9a94eaf444a44443f2b7b6e47f4049eedc5ea77d4ed8cf4af2f7992b65c99b",
+  "parent_sha256": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+  "start_seed": 101000,
+  "seeds": 200,
+  "batch_size": 24,
+  "device": "cuda",
+  "torch_version": "2.7.1+cu128",
+  "matrix_dtypes": [
+    "float32"
+  ],
+  "precision": "float32",
+  "export": {
+    "source_sha256": "2ae7440f5f7b6eee30651e854e9ad403660108c90cb469d08fc8fee3664cf3b0",
+    "parent_sha256": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+    "td_sha256": "df9a94eaf444a44443f2b7b6e47f4049eedc5ea77d4ed8cf4af2f7992b65c99b",
+    "actions": [
+      "UP",
+      "RIGHT",
+      "DOWN",
+      "LEFT"
+    ],
+    "terminal_action": -1,
+    "lookahead_player_moves": 1
+  },
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "cuda_version": "12.8",
+  "matmul_allow_tf32": false
+}

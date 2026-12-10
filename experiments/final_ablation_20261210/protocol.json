@@ -1,0 +1,26 @@
+{
+  "final_policy": "results/models/reach2048_single/policy.pt",
+  "frozen_sha256": {
+    "results/models/reach2048_single/policy.pt": "c5168d81825061e25709b3ba87b1bcce4ff16587bffbb768f0b00092eb4524d6",
+    "experiments/reach80/td_qwen_mid/qwen.pt": "2ae7440f5f7b6eee30651e854e9ad403660108c90cb469d08fc8fee3664cf3b0",
+    "experiments/reach80/td_long/best.pt": "df9a94eaf444a44443f2b7b6e47f4049eedc5ea77d4ed8cf4af2f7992b65c99b",
+    "results/models/distilled_2048/policy.pt": "4c415db4d5439e4327fddf22d5b87d1f6fcae56a028d99eb175f80b54fe67de0",
+    "experiments/distill_afterstate/best.pt": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c"
+  },
+  "episode_splits_inclusive": {"test": [101000, 101199]},
+  "max_steps": 2000,
+  "target": 0.8,
+  "primary_metric": "fraction of games reaching a tile >=2048 by game over or 2000 moves; continue play after first reaching 2048",
+  "secondary_metrics": ["mean game score", "mean moves", "games at cap"],
+  "inference": "single slide per action, strict legality, no fallback, identical environment and seeds",
+  "release_selection": "Fixed before this experiment. No checkpoint selection on these seeds.",
+  "arms": {
+    "reference": ["released Qwen", "raw trained TD action sum", "raw TD optimistic initialization with original row values", "historical deployed Qwen"],
+    "frozen_features": ["remove all four six-cell tuple channels", "remove immediate merge gain", "remove learned row value", "remove first-2048 bonus"],
+    "matched_refit": ["full Qwen features", "without all tuple channels, same full TD teacher targets"],
+    "feature_intervention": "Set removed channels to zero before centering legal actions and recomputing the shared board scale. Keep the same transform at training and evaluation for refit arms."
+  },
+  "refit_recipe": {"data_seed": 715, "train_seed": 715, "max_rows_per_existing_training_dataset": 48000, "updates": 192, "minibatch": 256, "initialization": "same pre-TD native Qwen parent", "optimizer": "AdamW as in reach_td_qwen, BF16 CUDA; same FP64 readout calibration and teacher targets", "selection": "fixed final update, no held-out selection"},
+  "contrasts": ["released minus each feature knockout", "released minus raw TD", "trained raw TD minus initial raw TD", "full refit minus refit without tuples", "released minus historical deployment (context only)"],
+  "uncertainty": "Wilson 95% for each rate; 10000 paired bootstrap resamples of seed IDs, RNG 0, percentile 95% intervals for differences. No simultaneous-interval adjustment. One matched training seed."
+}
