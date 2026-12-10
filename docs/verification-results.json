@@ -1,0 +1,211 @@
+{
+  "platform": "Windows 11, Python 3.12.10, NVIDIA GeForce RTX 5070, CUDA 12.8, torch 2.7.1+cu128",
+  "asset_files_verified": 53,
+  "unit_tests": {
+    "project": 24,
+    "environment": 10
+  },
+  "paired_frozen_replay": [
+    {
+      "arm": "frozen_before_95000",
+      "n": 200,
+      "seed_bounds": [
+        95000,
+        95199
+      ],
+      "successes": 61,
+      "mismatching_seeds": [],
+      "identical_episodes": 200,
+      "episode_digest_reference": "8d2d01c2634cd4e10aa631ba913793b323f9cf55aa5c6902cb98e429dfad6008",
+      "episode_digest_regenerated": "8d2d01c2634cd4e10aa631ba913793b323f9cf55aa5c6902cb98e429dfad6008",
+      "summary": {
+        "episode_count": 200,
+        "mean_score": 18171.9,
+        "median_score": 16430.0,
+        "max_tile": 2048,
+        "reach_2048_rate": 0.305,
+        "truncation_rate": 0.005,
+        "no_op_rate": 0.0
+      },
+      "reference": "experiments\\reach80\\td_before.json",
+      "replay": "paired\\before.json"
+    },
+    {
+      "arm": "frozen_after_95000",
+      "n": 200,
+      "seed_bounds": [
+        95000,
+        95199
+      ],
+      "successes": 182,
+      "mismatching_seeds": [],
+      "identical_episodes": 200,
+      "episode_digest_reference": "0d1a31435c94aa3192323e36db6497448471272b5433f214683942498169f286",
+      "episode_digest_regenerated": "0d1a31435c94aa3192323e36db6497448471272b5433f214683942498169f286",
+      "summary": {
+        "episode_count": 200,
+        "mean_score": 39332.56,
+        "median_score": 45636.0,
+        "max_tile": 4096,
+        "reach_2048_rate": 0.91,
+        "truncation_rate": 0.665,
+        "no_op_rate": 0.0
+      },
+      "reference": "experiments\\reach80\\td_after.json",
+      "replay": "paired\\after.json"
+    }
+  ],
+  "paired_metrics": {
+    "target": true,
+    "achieved": true,
+    "improvement_percentage_points": true,
+    "paired_bootstrap_ci95_percentage_points": true,
+    "both_success": true,
+    "gained": true,
+    "lost": true,
+    "neither": true
+  },
+  "fresh_ablation_replays_101000_101199": {
+    "full_qwen": {
+      "identical_episode_records": 200,
+      "reached_2048": 190,
+      "episode_digest": "66964d925db4314715f56e2c97005a15c3a1dd6f400e2ba77bae600a10954036"
+    },
+    "initial_td_sum": {
+      "identical_episode_records": 200,
+      "reached_2048": 0,
+      "episode_digest": "ca38bff310dd62f67cb7758aad6305a095bbbfb39076b2aec8900caeee9b85c8"
+    },
+    "previous_qwen": {
+      "identical_episode_records": 200,
+      "reached_2048": 62,
+      "episode_digest": "125116cd7029ac1573ec31ee00635c3fb36ba7608aa9ea06d7125ac9ba9afd76"
+    },
+    "trained_td_sum": {
+      "identical_episode_records": 200,
+      "reached_2048": 182,
+      "episode_digest": "f65e662e1f14a4381170f61ce90d011a48c124dae8dcdb1201dbb1e285a1772c"
+    },
+    "feature_sum": {
+      "identical_episode_records": 200,
+      "reached_2048": 182,
+      "episode_digest": "cd475744c3fd6f6f547cf047b9b5f01aae48c4be9f7a730cd08027c4eb82cc6f"
+    },
+    "no_gain": {
+      "identical_episode_records": 200,
+      "reached_2048": 185,
+      "episode_digest": "6ea5bfe9f7955c3fe3cfbd7978ebf6f622a4d1dcc6105c6f0de71fc6fba8c364"
+    },
+    "no_tuples": {
+      "identical_episode_records": 200,
+      "reached_2048": 0,
+      "episode_digest": "e9c155c7008f22a29ec63c5fe0fdb91d71a0221db80697cb2aef37b3ba7d4956"
+    }
+  },
+  "archived_ablation_recomputed": {
+    "groups": 11,
+    "episodes": 2200,
+    "paired_contrasts": 9,
+    "matching_csv_sha256": {
+      "metrics.csv": "c58f7342cff7701cc1e347c3496526a659e054758c8d287109e1c8b4aaa297f3",
+      "contrasts.csv": "c53d583fcf27a74e225bfc06df37be5052ec1a1636b1277948e1554ffdfd624a",
+      "episodes.csv": "f3a17413df6fb42001bd4545d14174d2c3dd73564b147cc6d4bbd506088caa54"
+    }
+  },
+  "final_paper_ablation_chart_matching_sha256": "4be186a0e7ab785f28cce23e63bfa9b58b0226675ad662564e5b3b0c4ed06899",
+  "short_training_from_base": {
+    "protocol": "Full pipeline with reduced budgets, CUDA, no task-trained checkpoints as inputs",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "stages": [
+      "01_data",
+      "02_sft",
+      "03_collect",
+      "04_dagger",
+      "05_grpo",
+      "06_transitions",
+      "07_distill",
+      "08_export_parent",
+      "09_rows",
+      "10_td1",
+      "11_td2",
+      "12_qwen"
+    ],
+    "optimizer_steps": {
+      "sft": 4,
+      "dagger": 12,
+      "grpo": 2,
+      "rows": 2,
+      "qwen": 2
+    },
+    "sampled_grpo_completions": 16,
+    "grpo_nonconstant_reward_groups": 1,
+    "td_selfplay_games": [
+      8,
+      8
+    ],
+    "sampled_qwen_boards_per_file": 256,
+    "verified_parent_digests": true,
+    "final_policy_sha256": "5f65ee9e5ae00a68bffd07caee5f80997e8d7e3a8e882153fbc8d1ab7667da36",
+    "rollout": {
+      "seeds": [
+        96000,
+        96003
+      ],
+      "cap": 64,
+      "before": {
+        "episode_count": 4,
+        "mean_score": 515,
+        "median_score": 530.0,
+        "max_tile": 64,
+        "reach_2048_rate": 0,
+        "truncation_rate": 1,
+        "no_op_rate": 0.0
+      },
+      "after": {
+        "episode_count": 4,
+        "mean_score": 519,
+        "median_score": 518.0,
+        "max_tile": 64,
+        "reach_2048_rate": 0,
+        "truncation_rate": 1,
+        "no_op_rate": 0.0
+      }
+    }
+  },
+  "full_budget_training_validation": "Stopped during DAgger training upon request. Published policies were preserved.",
+  "regenerated_distillation_labels": {
+    "train": {
+      "equal_arrays": [
+        "levels",
+        "masks",
+        "scores",
+        "targets",
+        "actions",
+        "episode_seeds"
+      ],
+      "rows": 100000,
+      "zip_bytes_equal": true
+    },
+    "dev": {
+      "equal_arrays": [
+        "levels",
+        "masks",
+        "scores",
+        "targets",
+        "actions",
+        "episode_seeds"
+      ],
+      "rows": 17081,
+      "zip_bytes_equal": true
+    }
+  },
+  "regenerated_search_teacher_boards": {
+    "games": 192,
+    "rows": 191706,
+    "exact_episode_outcomes": true,
+    "released_sha": "b87478165404652c44c55ffce5ffded8ab99b6c7d1956f3e6dafa0cad48ee416",
+    "regenerated_sha": "b87478165404652c44c55ffce5ffded8ab99b6c7d1956f3e6dafa0cad48ee416"
+  }
+}
