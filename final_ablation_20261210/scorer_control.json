@@ -1,7 +1,0 @@
-{
-  "purpose": "Isolate the Qwen ranker on exactly the same PyTorch afterstate and normalized feature implementation used by the final model.",
-  "intervention": "Replace the entire Qwen feature projection, block, normalization and readout by unweighted summation of the same seven normalized features per legal move.",
-  "comparison": "released Qwen minus feature sum; also check agreement with the native CUDA TD scorer per seed",
-  "same_protocol": "protocol.json",
-  "status": "Additional implementation control, specified after the released and native TD runs; no change to sample, weights, or original planned comparisons."
-}
