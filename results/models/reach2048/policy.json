@@ -1,0 +1,32 @@
+{
+  "name": "2048 reach policy",
+  "frozen_utc": "2026-12-09T21:58:26.024083+00:00",
+  "rows_file": "rows.npy",
+  "rows_sha256": "0b86f7646e701dfe72ae43d5ab5b33d23f2b1d8906b203a2f8578bf4f81848a0",
+  "depth": 4,
+  "cutoff": 0.003,
+  "actions": [
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT"
+  ],
+  "inference": "C# expectimax with approximate low probability branches; trained Qwen row values plus a CUDA-trained terminal outcome correction; one table shared by all 4 rows and 4 columns",
+  "parent_model": "results/models/distilled_2048/policy.pt",
+  "parent_policy_sha256": "4c415db4d5439e4327fddf22d5b87d1f6fcae56a028d99eb175f80b54fe67de0",
+  "parent_checkpoint": "experiments\\distill_afterstate\\best.pt",
+  "parent_checkpoint_sha256": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+  "qwen_checkpoint": "experiments/reach80/value/value.pt",
+  "qwen_checkpoint_sha256": "5dad77fe84848137f5ecbd9fd69a8fb88e931c51436d50335f000dc786e82ce3",
+  "outcome_weights": "experiments/reach80/value_onpolicy/residual.npy",
+  "outcome_weights_sha256": "a39111b5bc7a119e761369d15e1e5d07979aa9865b79c3c0d175e74e3b39f41d",
+  "residual_gain": 1000,
+  "row_model_record": "experiments/reach80/value/training.json",
+  "terminal_training_record": "experiments/reach80/value_onpolicy/training.json",
+  "engine_sha256": "26f0603d57ceda4a83e3d32545d5bca7e524191a3cb341bc8cb1ca3623a8c2d1",
+  "python_runner_sha256": "7e34e02837ba4159fcb0ff78f4806fa40cb887a17125ff25e4a05c121f520202",
+  "protocol_sha256": "77e0529e82635e37aa4e01a1d57ed088d542b816bbfb408d4a857fbf0df274e0",
+  "development_successes": 64,
+  "confirmation_successes": 96,
+  "test_used_for_selection": false
+}

@@ -1,0 +1,86 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 2, vertical sep=1.8cm},
+  width=3.05in,
+  height=1.15in,
+  axis lines=left,
+  axis line style={black,-},
+  tick align=outside,
+  tick style={black},
+  tick label style={font=\scriptsize},
+  label style={font=\scriptsize},
+  ylabel style={font=\scriptsize,text width=2.6cm,align=center},
+  title style={font=\scriptsize, at={(0.5,1.03)}, anchor=south},
+  clip=false,
+]
+
+\nextgroupplot[
+  title={(a) 2048 mean score by training stage},
+  xlabel={Training stage},
+  ylabel={Mean game\\score},
+  xmin=0.65, xmax=4.35,
+  ymin=0, ymax=7000,
+  xtick={1,2,3,4},
+  xticklabels={Zero-shot,SFT,DAgger,Final RL},
+  ytick={0,2000,4000,6000},
+  yticklabels={0,2000,4000,6000},
+  x tick label style={font=\scriptsize},
+]
+\addplot[black, line width=0.9pt, mark=*, mark size=2.1pt]
+  coordinates {(1,3169.6) (2,2498.8) (3,2954.4) (4,5062.8)};
+% 95% percentile bootstrap intervals over the ten evaluation seeds.
+\draw[black,line width=0.65pt] (axis cs:1,2434.0)--(axis cs:1,3947.6);
+\draw[black,line width=0.65pt] (axis cs:0.93,2434.0)--(axis cs:1.07,2434.0);
+\draw[black,line width=0.65pt] (axis cs:0.93,3947.6)--(axis cs:1.07,3947.6);
+\draw[black,line width=0.65pt] (axis cs:2,1806.4)--(axis cs:2,3168.8);
+\draw[black,line width=0.65pt] (axis cs:1.93,1806.4)--(axis cs:2.07,1806.4);
+\draw[black,line width=0.65pt] (axis cs:1.93,3168.8)--(axis cs:2.07,3168.8);
+\draw[black,line width=0.65pt] (axis cs:3,2142.8)--(axis cs:3,3985.6);
+\draw[black,line width=0.65pt] (axis cs:2.93,2142.8)--(axis cs:3.07,2142.8);
+\draw[black,line width=0.65pt] (axis cs:2.93,3985.6)--(axis cs:3.07,3985.6);
+\draw[black,line width=0.65pt] (axis cs:4,3636.8)--(axis cs:4,6357.2);
+\draw[black,line width=0.65pt] (axis cs:3.93,3636.8)--(axis cs:4.07,3636.8);
+\draw[black,line width=0.65pt] (axis cs:3.93,6357.2)--(axis cs:4.07,6357.2);
+
+\nextgroupplot[
+  title={(b) Azul score margin},
+  xlabel={Legal-action list in prompt},
+  ylabel={Own score minus\\teacher score},
+  ylabel style={font=\scriptsize,text width=2.6cm,align=center,xshift=-0.07in},
+  xmin=0.72, xmax=2.28,
+  ymin=-10, ymax=30,
+  xtick={1,2},
+  xticklabels={No,Yes},
+  ytick={-10,0,10,20,30},
+  yticklabels={-10,0,10,20,30},
+  legend style={font=\scriptsize,draw=none,fill=none,at={(0.5,-0.55)},anchor=north,legend columns=2,column sep=6pt},
+  legend cell align=left,
+]
+\addplot[black, line width=0.9pt, mark=*, mark size=1.6pt]
+  coordinates {(0.96,13.8) (1.96,4.5)};
+\addlegendentry{Raw decoding}
+\addplot[gray!70!black, dashed, line width=0.9pt, mark=square*, mark size=1.5pt]
+  coordinates {(1.04,13.8) (2.04,4.5)};
+\addlegendentry{Constrained decoding}
+% 95% bootstrap intervals over ten seed clusters, keeping the two seat assignments together.
+\draw[black,line width=0.5pt] (axis cs:0.96,3.75)--(axis cs:0.96,24.40);
+\draw[black,line width=0.5pt] (axis cs:0.925,3.75)--(axis cs:0.995,3.75);
+\draw[black,line width=0.5pt] (axis cs:0.925,24.40)--(axis cs:0.995,24.40);
+\draw[gray!70!black,line width=0.5pt] (axis cs:1.04,3.75)--(axis cs:1.04,24.40);
+\draw[gray!70!black,line width=0.5pt] (axis cs:1.005,3.75)--(axis cs:1.075,3.75);
+\draw[gray!70!black,line width=0.5pt] (axis cs:1.005,24.40)--(axis cs:1.075,24.40);
+\draw[black,line width=0.5pt] (axis cs:1.96,-5.10)--(axis cs:1.96,14.25);
+\draw[black,line width=0.5pt] (axis cs:1.925,-5.10)--(axis cs:1.995,-5.10);
+\draw[black,line width=0.5pt] (axis cs:1.925,14.25)--(axis cs:1.995,14.25);
+\draw[gray!70!black,line width=0.5pt] (axis cs:2.04,-5.10)--(axis cs:2.04,14.25);
+\draw[gray!70!black,line width=0.5pt] (axis cs:2.005,-5.10)--(axis cs:2.075,-5.10);
+\draw[gray!70!black,line width=0.5pt] (axis cs:2.005,14.25)--(axis cs:2.075,14.25);
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

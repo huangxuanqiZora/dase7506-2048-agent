@@ -1,0 +1,65 @@
+{
+  "remote_commit": "6edd76ea2c14ac1ca797efdb0936048172323657",
+  "clone_clean": true,
+  "original_readme_cmd_exit_code": 1,
+  "original_readme_error": "ValueError: The provided filename results\\models\\reach2048_single\\policy.pt does not exist",
+  "only_external_artifact": "local archived results/models/reach2048_single/policy.pt supplied via --checkpoint",
+  "supplied_weight_sha256": "c5168d81825061e25709b3ba87b1bcce4ff16587bffbb768f0b00092eb4524d6",
+  "supplied_weight_bytes": 107830662,
+  "python_path_env": "",
+  "user_site_enabled": false,
+  "project_imports_relative_to_checkout": {
+    "src.benchmark_policy": "src/benchmark_policy.py",
+    "src.game": "src/game.py",
+    "src.paired_analysis": "src/paired_analysis.py",
+    "src.training_io": "src/training_io.py",
+    "tile_rl": "games/2048/tile_rl/__init__.py",
+    "baseline": "games/2048/baseline.py"
+  },
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "torch": "2.7.1+cu128",
+    "numpy": "2.5.5",
+    "gymnasium-2048": "0.1.2",
+    "gymnasium": "1.3.0",
+    "pygame": "2.6.1"
+  },
+  "tests": [
+    {
+      "start_seed": 95000,
+      "end_seed": 95199,
+      "cap": 2000,
+      "batch": 24,
+      "precision": "float32",
+      "device": "NVIDIA GeForce RTX 5070",
+      "raw_file": "95000.json",
+      "raw_sha256": "6d26b08602c49d2a84920d148c82937797d56e2c2912e69ea352f1200b8714cb",
+      "reference_sha256": "a6d7937c4c0e37adb18367d19cfff7044533e804d773d735c88e38a85bdf4496",
+      "reference_path": "experiments/reach80/td_after.json",
+      "reference_source": "clean GitHub checkout",
+      "rows": 200,
+      "differing_seeds": [],
+      "reach_count": 182,
+      "mean_score": 39332.56,
+      "mean_steps": 1844.39
+    },
+    {
+      "start_seed": 101000,
+      "end_seed": 101199,
+      "cap": 2000,
+      "batch": 24,
+      "precision": "float32",
+      "device": "NVIDIA GeForce RTX 5070",
+      "raw_file": "101000.json",
+      "raw_sha256": "6493907036efcbbf46f035f03a4852c84c4bdf8017da7bc811a2abdfb3cd458e",
+      "reference_sha256": "b62e5e603d624ccd302d71e16a22706acebe764cfa40ff3df49a0a4a0ce1b7a6",
+      "reference_path": "experiments/final_ablation_20261210/reference_runs/full_qwen.json",
+      "reference_source": "local archived ablation",
+      "rows": 200,
+      "differing_seeds": [],
+      "reach_count": 190,
+      "mean_score": 40710.24,
+      "mean_steps": 1895.255
+    }
+  ]
+}

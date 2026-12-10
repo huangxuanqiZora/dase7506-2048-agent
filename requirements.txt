@@ -1,0 +1,8 @@
+# Frozen TorchScript policy and full-game evaluation (tested with Python 3.12).
+# To match the NVIDIA evaluation, install the CUDA wheel first:
+# python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
+# Then install this file: python -m pip install -r requirements.txt
+torch==2.7.1
+numpy==2.5.5
+gymnasium==1.3.0
+gymnasium-2048==0.1.2

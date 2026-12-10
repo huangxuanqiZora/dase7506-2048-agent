@@ -1,0 +1,296 @@
+\documentclass[conference]{IEEEtran}
+
+\ifdefined\XeTeXrevision
+  \renewcommand{\rmdefault}{lmr}
+  \renewcommand{\sfdefault}{lmss}
+  \renewcommand{\ttdefault}{lmtt}
+  \normalfont
+\fi
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdfauthor={Zhang Yusi, Qian Jinwei, Zhu Yihan, Huang Xuanqi, and Yun Jiajia},
+  pdftitle={Training and Evaluating Language-Model Agents in 2048 and Azul},
+  pdfsubject={DASE7506 Final Project Report},
+  pdfkeywords={game-playing agents, language models, temporal-difference learning, afterstate values, imitation learning}
+}
+
+\title{Training and Evaluating Language-Model Agents in 2048 and Azul}
+
+\author{%
+  \IEEEauthorblockN{Zhang Yusi, Qian Jinwei, Zhu Yihan, Huang Xuanqi, and Yun Jiajia}
+  \IEEEauthorblockA{The University of Hong Kong\\
+  }
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study how Qwen-based agents choose among legal moves in the single-player puzzle 2048 and the two-player drafting game Azul. In 2048, a decoder block ranks the boards left by legal slides using values learned from self-play. A frozen policy reached 2048 in 182 of 200 held-out games (91.0\%), up from 61 (30.5\%) for the earlier board policy. On 200 new seeds the same weights reached 2048 in 190 games (95.0\%). Removing four learned six-cell pattern values reduced that count to zero, including when we refit the ranker on the same boards and teacher targets. In Azul, where a draft affects both players' scores, the selected Qwen agent won 76\% of 1,000 games against its search teacher on the deals used in final selection. On ten new deals played from both seats, raw and legality-constrained decoding produced identical games for each prompt. Adding a legal-action list changed the agent's mean score from 63.7 to 62.8 and its mean lead from 13.8 to 4.5 points. The 2048 code is at \url{https://github.com/huangxuanqiZora/dase7506-2048-agent}. The Azul code is at \url{https://github.com/Lyan9145/azul-llm}, and its trained checkpoint is at \url{https://www.modelscope.cn/models/Lyan233/Qwen3.5-0.8B-Azul}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+game-playing agents, language models, temporal-difference learning, afterstate values, imitation learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+Two legal slides in 2048 can earn the same merge score yet leave very different prospects for building a large tile. In Azul, two drafts can add similar points to a player's wall while leaving different tiles for the opponent. These games offer complementary tests of what a Qwen-based policy needs to know when it chooses among legal moves.
+
+For 2048 we pair a decoder block from a fine-tuned Qwen2.5 model~\cite{qwen25} with a value function learned from complete games. The value function scores the board after a slide and before the next random tile appears. This \emph{afterstate} separates the player's choice from the game's next random event. We use the pattern-table approach of Szubert and Ja\'skowski~\cite{tuple2048} to give each legal move an estimate of its longer-term value. The Qwen block sees the four candidate moves together and ranks them in one forward pass. We compare the frozen policy with its earlier board-policy checkpoint and test which inputs sustain its ability to reach 2048.
+
+For Azul we train a separate Qwen3.5-0.8B agent to generate a draft from a shared tile supply. We evaluate its training checkpoints against fixed opponents, then vary the legal-action list in the prompt and the constraints on decoding while holding the checkpoint and teacher opponent fixed. Reporting both players' scores captures the effect of a draft on the opponent's next turn.
+
+\section{2048}
+\subsection{Game and Decision Interface}
+Our \texttt{TileEnv} wrapper uses the \texttt{gymnasium-2048} rule engine (v0.1.2)~\cite{gym2048}. The policy observes a $4\times4$ board of tile values and a mask for up, right, down, and left. A direction is legal if it changes the board. Equal tiles merge at most once per move, and the game score increases by the sum of the newly formed tiles. A legal slide produces a deterministic afterstate. The environment then spawns a 2 or a 4 in a uniformly sampled empty cell with probabilities 0.9 and 0.1, respectively. Fig.~\ref{fig:2048-step} shows where the policy evaluates a move.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{figures/tile2048_step}}
+\caption{A legal left slide earns four points. The policy evaluates the middle board, where the first two tiles have merged. The environment samples the new tile in the right panel after the action has been chosen.}
+\label{fig:2048-step}
+\end{figure}
+
+\subsection{From Text Demonstrations to a Board Policy}
+We adapted Qwen2.5-0.5B-Instruct with LoRA~\cite{lora} on 5,000 boards labeled by a depth-one expectimax teacher. In one DAgger round~\cite{dagger}, the teacher supplied labels for positions the student visited in ten games. Starting from that DAgger checkpoint, 200 action-level reward updates favored directions with high merge scores and improved board potential. On 100 matched seeds (41000--41099), this text policy's mean game score rose from 3,573.88 to 4,464.36, a paired gain of 890.48 points (95\% bootstrap interval, 277.05 to 1,498.53).
+
+To rank moves directly from a board, we retained the first decoder block from the reward-trained text model, added a scalar action head, and distilled a one-slide teacher on 100,000 training boards. A row-transition model supplies the predicted afterstate in each direction. This distilled board policy is the starting checkpoint for the final ranker and the earlier policy in Table~\ref{tab:2048main}.
+
+\subsection{Learning What a Slide Is Worth}
+For board $s$ and legal move $a$, let $x$ be the afterstate, $g$ the merge score and $h$ the indicator that this slide first creates a 2048 tile. Our temporal-difference (TD) teacher scores the move as
+\begin{equation}
+Q_T(s,a)=g+4000h+0.003L(x)+\sum_{j=1}^{4}T_j(x).
+\label{eq:2048-utility}
+\end{equation}
+$L(x)$ sums a fixed line-value estimate over the four rows and four columns. We obtained the line table by fitting a Qwen block to a line heuristic and caching its predictions. Each $T_j$ looks up the tile ranks in a six-cell pattern and sums the values across the eight rotations and reflections of the board. A pattern can therefore learn from a configuration seen in any orientation.
+
+Self-play updates the pattern entries by TD(0). After the next tile spawns, the reward and estimated value of the next chosen slide provide the target for the preceding afterstate. At a natural terminal state the continuation value is zero. Two training runs played 327,680 games on an RTX~5070. We selected the teacher by 2048 attainment on 64 development seeds (76000--76063), breaking ties by mean score. The selected table incorporated 196,608 games of updates.
+
+\subsection{Fitting the Single-Move Qwen Ranker}
+Each direction contributes seven numbers from (\ref{eq:2048-utility}). These are the merge score, the first-2048 bonus, the scaled line value, and the four pattern values. We center each feature over legal directions and scale all features by the same board-specific factor, preserving the teacher's ordering. A learned projection maps each direction to one token. The Qwen decoder block attends across the four tokens and the scalar head assigns each direction a score.
+
+We sampled 48,000 boards from TD demonstrations and 48,000 from student trajectories collected for DAgger. On these 96,000 boards, the training target for each legal direction was the sum of its seven normalized teacher features. We fine-tuned the projection, decoder block, normalization layer and head for 192 AdamW updates (batch 256, learning rate $1.5\times10^{-4}$) in BF16 on the RTX~5070, then calibrated the head by regularized least squares in double precision. At deployment the FP32 policy returns the highest-scoring legal direction. It evaluates one slide per direction without expanding a future spawn or a second move.
+
+\subsection{Frozen-Policy Evaluation}
+A game counts as a success once any tile reaches 2048. Play continues until no legal move remains or the policy has taken 2,000 moves. Scores and lengths therefore describe the full capped game. We selected the model before testing, using development and confirmation seeds separate from both test sets. Each policy then played the same 200 seeds within each set. All moves from the two board policies were legal.
+
+\begin{table}[t]
+\centering
+\caption{2048 results for two frozen board policies. Each pair of rows uses the same 200 seeds and a 2,000-move limit. The second set also supplies the component ablations.}
+\label{tab:2048main}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Seed set & Board policy & Reached 2048 & Mean score & Mean moves \\
+\midrule
+First & Earlier & 61/200 & 18,172 & 1,023 \\
+& Final & \textbf{182/200} & \textbf{39,333} & 1,844 \\
+\midrule
+Second & Earlier & 62/200 & 18,134 & 1,017 \\
+& Final & \textbf{190/200} & \textbf{40,710} & 1,895 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On seeds 95000--95199, the final policy increased attainment from 30.5\% to 91.0\%, a gain of 60.5 percentage points (paired 95\% interval, 52.5 to 68.0). On seeds 101000--101199, the same weights increased attainment from 31.0\% to 95.0\% (gain 64.0 percentage points, paired interval 56.5 to 71.0). The Wilson 95\% interval for the final model's 190 successes is 91.0\% to 97.3\%. On this second set the final model played to the 2,000-move cap in 149 games. Section~\ref{sec:2048-results} examines which learned representations account for this performance.
+
+\section{Azul}
+\subsection{Game Environment and Action Space}
+In two-player Azul, players compete for the higher score by building separate $5\times5$ mosaic walls
+from a shared supply of tiles. The game opens with four tiles on each of five factory displays.
+Each player collects tiles on five pattern lines with capacities of one through five.
+Filling a line earns a tile for its matching wall row at round end. The wall has a fixed position
+for each color in each row, so the choice of pattern line determines where the tile will score.
+At each turn, the environment reports the acting player, round number, tile counts by color in each
+factory and the center, and the location of the first-player marker. Both players' pattern lines,
+walls, floor lines, and scores are visible.
+
+\paragraph{Draft actions}
+A player takes all tiles of one color from a single source. Taking from a factory moves its remaining tiles
+to the center, where either player can draft them on a later turn. The first player to draft from the center
+claims the marker and starts the next round.
+We encode each move by its source, color, and destination. Six sources, five colors, and six destinations
+(five pattern lines and the floor) give $6\times5\times6=180$ fixed action IDs.
+The environment returns the legal IDs separately from the board observation. The chosen color must be present
+at the source. A pattern line can accept it if the line has space, is empty or holds the same color,
+and the corresponding wall row lacks that color. Excess tiles go to the floor, which a player can also choose directly.
+Figure~\ref{fig:azul-draft} illustrates a draft that fills a pattern line and leaves two colors available to the opponent.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\columnwidth}{!}{\input{figures/azul_draft}}
+\caption{Drafting blue from a factory. The two blue tiles complete pattern line 3,
+which already holds one blue tile. The red and yellow tiles move to the center.
+At round end, one blue tile moves to the wall and the other two are discarded.}
+\label{fig:azul-draft}
+\end{figure}
+
+\paragraph{Round transitions and scoring}
+Each call to \texttt{step} applies one draft. When the factories and center run out of colored tiles,
+each full pattern line contributes one tile to the wall. An isolated tile scores one point.
+Otherwise, each horizontal or vertical run of two or more contiguous tiles through the new tile scores its length.
+Incomplete lines carry over, and occupied floor spaces incur penalties.
+The game ends after round scoring if either player has completed a horizontal wall row.
+The environment adds bonuses for completed rows, columns, and color sets, then compares final scores,
+using the number of completed rows to break ties.
+Replaying the same action IDs from the same \texttt{reset} seed reproduces the game turn by turn.
+
+\subsection{Opponents and Teacher}
+All classical agents run on a fast reimplementation of the rules, checked move by move against the environment. Apart from random, they value a position as $U_{\mathrm{own}}-\alpha\,U_{\mathrm{opp}}$, where the heuristic $U$ is the score after settling full pattern lines, floor penalties and end-game bonuses, plus partial credit (weight $w$) for unfinished pattern lines and one point for holding the first-player marker. \emph{Greedy} maximizes this value one ply ahead with $\alpha=0$ (own points only), \emph{g05} does so with $\alpha=0.5$ and $w=0.5$, and \emph{minimax2} searches two plies with $\alpha=1$. The \emph{teacher}, chosen on calibration seeds 30000--30099, searches three plies (own, opponent, own) within the current round with $\alpha=0.5$, $w=0.5$, a minimizing opponent and the eight most promising moves at inner nodes. A round is deterministic and fully observable once the factories are filled, so this search never sees future draws. The policy never meets g05 or minimax2 in training, so they serve as held-out opponents.
+
+\subsection{Post-Training Pipeline}
+The model reads a text board of 257--319 tokens from the mover's point of view (factories, center, and both players' scores, pattern lines, floors and walls) and writes one move string such as \texttt{F3 yellow 2}, which maps one-to-one to the 180 action IDs, without a chain of thought or a list of legal moves. Raw decoding counts an unparsable or illegal move and replaces it with a random legal one; constrained decoding admits only tokens that continue a legal move. We fine-tune all weights of Qwen3.5-0.8B-Base~\cite{qwen35}, a hybrid of Gated DeltaNet~\cite{gdn} and attention layers, in our own training loop, with the loss on the move tokens only and no sequence packing, which would leak recurrent state between samples.
+
+\paragraph{Supervised fine-tuning (SFT)}
+We label every decision in 6{,}000 games on training seeds with the teacher's move. For coverage, each seat plays as the teacher (40\%), the teacher with 20\% random moves (25\%), greedy (20\%) or random (15\%) after 0--4 random opening moves. Training on the resulting 333k positions for 1.5 epochs (AdamW, learning rate $2\times10^{-5}$) takes 4.4~h on one RTX~4090; the model then matches the teacher on 67\% of held-out positions, always with a legal move.
+
+\paragraph{DAgger}
+In one round~\cite{dagger}, the teacher relabels 66.8k positions that an SFT checkpoint visited in 2{,}400 games against greedy, the teacher and random, and we train the SFT model for one epoch on them plus 120k SFT positions.
+
+\paragraph{Outcome-based RL}
+Training uses only fixed opponents, so the policy cannot inflate its own score by colluding with itself. A move in round $k$ earns the reward-to-go
+\begin{equation}
+R_k=\frac{\Delta S_k^{\mathrm{own}}-\alpha\,\Delta S_k^{\mathrm{opp}}}{\sigma}+\beta w,
+\end{equation}
+where $\Delta S_k$ is a player's score gain from the start of round $k$ to the end of the game, $\sigma=20$, and $w=1$, $0$ or $-1$ for a win, tie or loss. Updates use the PPO clipped objective~\cite{ppo} on the length-normalized sequence ratio of the move~\cite{gspo}, clipped to $[0.8, 1.28]$~\cite{dapo}, with a KL penalty of 0.01 toward the stage's starting policy and an advantage of $-1$ for illegal outputs. Round~1 starts from DAgger with $\alpha=0.5$, $\beta=0.25$ and 128 games per iteration against greedy (45\%), the teacher (45\%) and random (10\%). Its GRPO-style baseline~\cite{grpo} is the mean return of eight games that share a deal seed, and hence the factory deals of rounds 1--5. We kept the best of 231 iterations by mean own score against greedy and the teacher on development (dev) seeds.
+
+\paragraph{Monte Carlo baseline}
+Round~1 stalled because its updates were tiny (the PPO ratio was almost never clipped) and the group baseline weakens once boards diverge after round~1. Round~2 instead estimates the expected return $V(s)$ of each decision from eight classical rollouts in which g05 plays the policy's seat and a model of the real opponent plays the other; the unseen bag order, the only hidden information, is reshuffled before each rollout. A linear fit per round and opponent calibrates $V$, and $A=R-(a+bV)$. This baseline, similar in spirit to the Monte Carlo values of VinePPO~\cite{vineppo}, uses CPU rollouts while the GPU generates policy actions. Round~2 sets the reward weights to $\alpha=0.25$ and $\beta=0.1$, uses 256 games per iteration, and sets the learning rate to $2\times10^{-6}$. Fig.~\ref{fig:azul-gate} compares two runs from the same round-1 checkpoint on the same deals, with the choice of baseline as the only difference. The per-move baseline achieved a higher development score at iteration~40, when the group-baseline run ended. We continued the per-move run to 150 iterations and averaged its three highest-scoring development checkpoints.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/azul_rl_gate.pdf}
+\caption{Azul RL gate: dev own score (mean against random, greedy and the teacher; 300 games per opponent and point) of two RL runs from the round-1 model that differ only in the baseline. The group-baseline run was stopped after 40 iterations.}
+\label{fig:azul-gate}
+\end{figure}
+
+\paragraph{Game-end control}
+The game ends after a round in which a player completes a wall row, which random seldom does early, so delaying pays against random: a teacher penalized for completing its own row before round~7 scored 81.5 instead of 62.2 points on dev seeds. In one self-masked DAgger round, the policy played random with such moves masked out, and its masked choices became labels. Its own moves against greedy and the teacher, including early row completions, were kept as anchors so that the delay stays conditional on the opponent. Fine-tuning on this mix and 100 RL iterations with 35\% random opponents produced the next model.
+
+\paragraph{Continuation and selection}
+Two more RL runs (the second at learning rate $10^{-6}$), each started from averaged checkpoints, give the final model: the average of the last run's checkpoints 50 and 60. It is released as Qwen3.5-0.8B-Azul and used in the ablation study. We used seeds 40000--40249 to shortlist candidates after observing that gains on the development deals could shrink on other deals. Results on seeds 10000--10499 also informed the final decision. We compared three candidates on these deals and accepted a candidate if its score against random increased significantly and no significant decrease was observed against any opponent capable of ending the game. Table~\ref{tab:azul-main} reports performance on the deals used in that decision.
+
+\subsection{Main Evaluation}\label{sec:azul-eval}
+Table~\ref{tab:azul-main} reports 1,000 games per evaluated model--opponent pair. Each of 500 deal seeds was played from both seats. Confidence intervals were obtained by resampling deal seeds, and comparisons between models used matched deals. The reported 95\% intervals for mean own score extend at most 1.1 points on either side of the mean, except for the game-end control models against random, where they extend up to 1.8 points. The deals were separate from the training and development sets and were used in the final checkpoint decision described above.
+
+\begin{table}[t]
+\caption{Mean own score in Azul on 500 deals (10000--10499), each played from both seats against each evaluated opponent. Parentheses give the win rate against the teacher. Language models use greedy raw decoding except in the constrained-base row. The bold row is the selected checkpoint. The teacher row gives the teacher's own score against each column opponent. The final checkpoint selection used these deals.}
+\label{tab:azul-main}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lccccc}
+\toprule
+Model & Random & Greedy & Teacher (win) & g05 & Minimax2 \\
+\midrule
+Base, raw & 2.8 & 1.0 & 0.7 (0\%) & -- & -- \\
+Base, constrained & 14.7 & 9.2 & 6.3 (0.2\%) & -- & -- \\
+SFT & 60.7 & 58.7 & 48.9 (38\%) & -- & -- \\
++ DAgger & 61.0 & 58.8 & 48.9 (39\%) & -- & -- \\
++ RL, round 1 & 66.5 & 64.3 & 52.4 (60\%) & 63.6 & 47.2 \\
++ RL, round 2 (MC) & 71.4 & 71.5 & 61.3 (80\%) & 70.2 & 54.7 \\
++ Game-end control & 85.8 & 72.3 & 62.2 (76\%) & 72.0 & 56.2 \\
+\textbf{Final checkpoint} & 91.8 & 73.4 & 61.2 (76\%) & 71.3 & 56.1 \\
+\midrule
+Teacher (reference) & 63.0 & 60.9 & 53.4 (50\%) & 61.4 & 44.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The raw base model produced no legal moves, so its games were played by the random legal fallback. Constraining the base model's decoder yielded mean scores of 9.2 against greedy and 6.3 against the teacher. After SFT, the corresponding scores were 58.7 and 48.9 with raw decoding. The DAgger checkpoint also averaged 48.9 against the teacher. From DAgger to the first RL checkpoint, the win rate against the teacher rose from 39\% to 60\%. The round-2 checkpoint with the Monte Carlo baseline averaged 61.3 against the teacher and won 80\% of those games. The transition to round~2 changed the baseline, the reward weights, and the number of games per iteration together. Fig.~\ref{fig:azul-gate} gives the development-set comparison that varies the baseline alone.
+
+The largest gain at the game-end control stage came against random. Mean game length increased from 5.0 to 6.4 rounds, and mean own score increased by 14.3 points (paired 95\% CI, 12.5 to 16.2). The final checkpoint averaged 91.8 against random, 73.4 against greedy, 61.2 against the teacher, 71.3 against g05, and 56.1 against minimax2. Neither g05 nor minimax2 served as a training opponent. In direct play against the teacher, the final checkpoint won 76\% of games. The 53.4 in the teacher reference row is the teacher's mean score in self-play. Across the evaluated opponents, at most 0.03\% of the final checkpoint's raw moves were illegal.
+
+\subsection{Training Limitations}
+Search still holds large headroom: on calibration seeds, a Monte Carlo rollout agent scored about 20 points more than the round-1 model against greedy. Distilling it failed: rollout labels on 100k student positions were barely learnable (35--40\% held-out agreement), and the distilled models lost 3--12 points against greedy, the teacher and g05. Game-end control helps only against an opponent that seldom ends the game. Because results from three finalists informed the choice of the released checkpoint, the intervals in Table~\ref{tab:azul-main} describe variation across deals for the reported checkpoints and omit uncertainty from model selection. A separate SFT experiment found a gain of 1.0--1.6 points when legal moves were listed during supervised training. The released checkpoint proceeded through RL without the list. Section~\ref{sec:azul-results} tests what happens when the list is added at inference.
+
+\section{Ablations of Board Values and Action Selection}
+\subsection{Experimental Setup}\label{sec:comparison-setup}
+The 2048 ablations use the second set of 200 seeds from Table~\ref{tab:2048main}. For a frozen-feature ablation, we zero the selected inputs before centering and scaling, and retain the trained Qwen parameters. For a matched refit, we train again from the same earlier board-policy weights, using identical boards, teacher targets, optimizer settings and training seed. We report Wilson 95\% intervals for individual attainment rates. Intervals for differences use 10,000 bootstrap resamples of the paired game seeds. Each interval describes one comparison of fixed policies.
+
+For Azul, we evaluated the supplied Qwen3.5-0.8B-Azul checkpoint against the repository's teacher opponent. We crossed two binary factors: whether the prompt lists the legal actions, and whether decoding is raw or constrained to legal actions. We fixed the prefix to none and temperature to zero. Ten held-out seeds (10500--10509) were each played with both seat assignments, giving 20 games per condition. We report the checkpoint's own score, score margin over the teacher, win rate, and illegal-action rate. Bootstrap intervals for Azul score margins resample the ten seeds while keeping each seed's seat-swapped pair together.
+
+\subsection{Which Board Values Sustain 2048 Play?}\label{sec:2048-results}
+Removing all four six-cell values from the frozen policy changed the number of successful games from 190 to zero (Fig.~\ref{fig:2048-ablation}). The same intervention reduced mean score from 40,710 to 6,340 and mean length from 1,895 to 452 moves. To test whether the ranker could adapt to the remaining inputs, we refit it with and without the pattern values. The full-feature refit reproduced all 200 final-policy games. The refit without pattern values again reached 2048 in 0/200 games, with a mean score of 6,919. The TD teacher provides a second check on what the tables learned. Its native scorer reached 2048 in 0/200 games with the initial constant tables and in 182/200 after self-play, with the same line values and reward terms.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/ablation2048_final.pdf}
+\caption{2048 attainment on 200 matched seeds. Dots show observed rates and whiskers give Wilson 95\% intervals. The upper rows remove an input or change the scoring rule at inference. The lower two rows refit the ranker on the same 96,000 training boards and teacher targets.}
+\label{fig:2048-ablation}
+\end{figure}
+
+The row and column estimates made a further contribution. With these estimates, the full policy succeeded on 31 seeds where the ablation failed, with seven changes in the opposite direction. The net gain was 12.0 percentage points (95\% paired interval, 6.5 to 18.0). Removing the immediate merge score yielded 185/200 successes. Removing the first-2048 bonus at inference gave the same 190 successful seeds as the full policy. Both policies in that comparison inherited tables learned with the bonus during self-play.
+
+A supplementary comparison isolates the Qwen ranker by replacing it with a direct sum of the \emph{same} seven normalized features. The sum reached 2048 in 182/200 games. Qwen succeeded on 11 seeds where the sum failed, and the sum succeeded on three where Qwen failed. This four-percentage-point difference was smaller than the contributions of the learned pattern and line values on this set.
+
+\subsection{Azul Results}\label{sec:azul-results}
+For each prompt in Table~\ref{tab:azul}, raw and legality-constrained decoding produced identical game records. The checkpoint's raw moves were legal at every observed decision. Without a legal-action list, the agent averaged 63.7 points against the teacher's 49.9 and won 16 of 20 games. Its mean margin was +13.8 points (95\% seed-bootstrap CI, 3.75 to 24.40).
+
+With the list, the agent averaged 62.8 points and won 11 of 20 games. Its mean margin was +4.5 points (95\% CI, $-5.10$ to 14.25). Adding the list changed mean own score by $-0.95$ points in the paired comparison (95\% CI, $-9.40$ to 8.25). The observed lead over the teacher narrowed by about 9.3 points. The intervals in Table~\ref{tab:azul} quantify uncertainty in each condition's margin separately. The paired interval above applies to the change in own score.
+
+\begin{table}[t]
+\caption{Azul inference settings against the teacher on ten new deals (10500--10509), each played from both seats. Margin is the agent's score minus the teacher's score. Brackets give 95\% intervals for each condition's mean margin, resampling deals with both seats kept together.}
+\label{tab:azul}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccc}
+\toprule
+Legal list & Decoder & Own score & Margin [95\% CI] & Win rate \\
+\midrule
+No & Raw & 63.7 & +13.8 [3.75, 24.40] & 80\% \\
+No & Constrained & 63.7 & +13.8 [3.75, 24.40] & 80\% \\
+Yes & Raw & 62.8 & +4.5 [$-5.10$, 14.25] & 55\% \\
+Yes & Constrained & 62.8 & +4.5 [$-5.10$, 14.25] & 55\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/azul_prompt_margin}
+\caption{Azul score margin over the teacher with and without a legal-action list. Points give the mean margin and bars show 95\% bootstrap intervals over ten deals with both seats kept together. Raw and constrained decoding produced identical margins within each condition.}
+\label{fig:azul-prompt}
+\end{figure}
+
+\subsection{Discussion}
+The 2048 controls distinguish learning the value of a board from using that value to select a direction. The six-cell tables carry much of the information needed for long games. The learned values supplied a strong decision rule even when combined by addition. The matched refit shows how little of that information the ranker could recover from the remaining features. In Azul, listing legal moves changes the input to a policy whose raw actions were already legal. The agent's score moved by less than one point, while the observed margin over the teacher narrowed (Fig.~\ref{fig:azul-prompt}).
+
+\section{Conclusion}
+A single-slide 2048 policy can use experience from long games to choose between legal moves. A Qwen block trained to rank afterstates reached 2048 in 91\% and 95\% of games on two independent 200-game tests. Across matched refits, supplying six-cell values learned through self-play changed attainment from 0/200 to 190/200. These results identify the spatial pattern values as the main source of the final policy's ability to build a 2048 tile within 2,000 moves.
+
+In Azul, the selected checkpoint won 76\% of games against the search teacher on the 500 deals used in final selection. On ten new deals played from both seats, constraining the decoder left every game unchanged. Adding a legal-action list reduced the observed mean lead from 13.8 to 4.5 points, while the agent's own mean score shifted by less than one point. For this checkpoint and opponent, a small change in points scored coincided with a shift from 16 wins in 20 games to 11.
+
+\section*{Author Contributions}
+
+All five authors contributed equally (20\% each) and drafted the sections corresponding to their work.
+Zhang Yusi developed the classical opponents, search teacher, and language-model interface for Azul, implemented the post-training pipeline and game-end control, and evaluated and released the final model.
+Qian Jinwei and Huang Xuanqi jointly trained the final single-move 2048 policy, fine-tuning its Qwen block to rank legal slides using values learned from self-play. Qian also implemented tile drafting, round transitions, and scoring in the two-player Azul environment and integrated and revised the manuscript.
+Zhu Yihan adapted the 2048 rule engine for agent training and evaluation, implemented the board representation and legal-action masks, and validated state transitions and seeded episode replay.
+Huang Xuanqi trained the 2048 text policy on expectimax demonstrations, ran DAgger and action-level reward optimization, and trained the six-cell afterstate value tables by GPU self-play.
+Yun Jiajia conducted the matched-seed comparison of 2048 checkpoints and evaluated the effects of legal-action lists and constrained decoding on Azul performance.
+
+\begin{thebibliography}{00}
+\bibitem{qwen25} Qwen Team, ``Qwen2.5 technical report,'' \href{https://arxiv.org/abs/2412.15115}{arXiv:2412.15115}, 2024.
+\bibitem{lora} E. J. Hu \emph{et al.}, ``\href{https://openreview.net/forum?id=nZeVKeeFYf9}{LoRA: Low-rank adaptation of large language models},'' in \emph{Proc. Int. Conf. Learn. Representations (ICLR)}, 2022.
+\bibitem{dagger} S. Ross, G. Gordon, and D. Bagnell, ``\href{https://proceedings.mlr.press/v15/ross11a.html}{A reduction of imitation learning and structured prediction to no-regret online learning},'' in \emph{Proc. Int. Conf. Artif. Intell. Statist. (AISTATS)}, PMLR, vol.~15, 2011, pp.~627--635.
+\bibitem{tuple2048} M. Szubert and W. Ja\'skowski, ``\href{https://doi.org/10.1109/CIG.2014.6932907}{Temporal difference learning of N-tuple networks for the game 2048},'' in \emph{Proc. IEEE Conf. Computational Intelligence and Games}, 2014, pp.~1--8.
+\bibitem{gym2048} Q. Deschamps, ``\href{https://pypi.org/project/gymnasium-2048/0.1.2/}{gymnasium-2048},'' version~0.1.2, PyPI, 2026.
+\bibitem{qwen35} Qwen Team, ``\href{https://huggingface.co/Qwen/Qwen3.5-0.8B-Base}{Qwen3.5-0.8B-Base},'' base model, Hugging Face, 2026.
+\bibitem{gdn} S. Yang, J. Kautz, and A. Hatamizadeh, ``\href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/4904fad153f6434a7bcf04465d4be2cc-Abstract-Conference.html}{Gated delta networks: Improving Mamba2 with delta rule},'' in \emph{Proc. Int. Conf. Learn. Representations (ICLR)}, 2025.
+\bibitem{ppo} J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, ``Proximal policy optimization algorithms,'' \href{https://arxiv.org/abs/1707.06347}{arXiv:1707.06347}, 2017.
+\bibitem{gspo} C. Zheng \emph{et al.}, ``Group sequence policy optimization,'' \href{https://arxiv.org/abs/2507.18071}{arXiv:2507.18071}, 2025.
+\bibitem{dapo} Q. Yu \emph{et al.}, ``DAPO: An open-source LLM reinforcement learning system at scale,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~38, 2025, pp.~125532--125554, doi: \href{https://doi.org/10.52202/085713-3775}{10.52202/085713-3775}.
+\bibitem{grpo} Z. Shao \emph{et al.}, ``DeepSeekMath: Pushing the limits of mathematical reasoning in open language models,'' \href{https://arxiv.org/abs/2402.03300}{arXiv:2402.03300}, 2024.
+\bibitem{vineppo} A. Kazemnejad \emph{et al.}, ``\href{https://proceedings.mlr.press/v267/kazemnejad25a.html}{VinePPO: Refining credit assignment in RL training of LLMs},'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, PMLR, vol.~267, 2025, pp.~29557--29590.
+\end{thebibliography}
+
+\end{document}

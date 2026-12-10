@@ -1,0 +1,40 @@
+{
+  "frozen_utc": "2026-12-09T22:11:11.364720+00:00",
+  "policy": "Qwen with learned 6-tuple afterstate features",
+  "rules": "one slide per direction, no tree search or hypothetical random tiles",
+  "actions": [
+    "UP",
+    "RIGHT",
+    "DOWN",
+    "LEFT"
+  ],
+  "binary": "policy.pt",
+  "sha256": "c5168d81825061e25709b3ba87b1bcce4ff16587bffbb768f0b00092eb4524d6",
+  "bytes": 107830662,
+  "parent": "experiments\\distill_afterstate\\best.pt",
+  "parent_sha256": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+  "trained_qwen": "experiments/reach80/td_qwen_mid/qwen.pt",
+  "qwen_sha256": "2ae7440f5f7b6eee30651e854e9ad403660108c90cb469d08fc8fee3664cf3b0",
+  "td_teacher": "experiments/reach80/td_long/best.pt",
+  "td_teacher_sha256": "df9a94eaf444a44443f2b7b6e47f4049eedc5ea77d4ed8cf4af2f7992b65c99b",
+  "row_prior_sha256": "1569b493b36a809a81246f9e4063ce3a10be2b4984a515a100ca00f482908f43",
+  "Qwen_GPU_updates": 192,
+  "feature_training_inputs": {
+    "experiments\\reach80\\td_demo\\train.npz": "b87478165404652c44c55ffce5ffded8ab99b6c7d1956f3e6dafa0cad48ee416",
+    "experiments\\reach80\\direct_dagger_labels\\train.npz": "810336fc50ed6deec4e46e74d0cbf15f810f2317dd0d17d176ba6b97e981f2e0"
+  },
+  "selfplay_games_in_teacher": 196608,
+  "training_summary_files": [
+    "experiments/reach80/td_long/selection.json",
+    "experiments/reach80/td_qwen_mid/training.json"
+  ],
+  "confirmation": [
+    79000,
+    79095
+  ],
+  "test": [
+    95000,
+    95199
+  ],
+  "max_steps": 2000
+}

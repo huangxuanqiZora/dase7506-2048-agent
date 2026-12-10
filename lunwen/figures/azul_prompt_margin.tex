@@ -1,0 +1,19 @@
+% The two decoders had identical outcomes within each prompt condition.
+% Values and seed-cluster 95% intervals are those in Table tab:azul.
+\begin{tikzpicture}[x=0.137cm,y=0.5cm,font=\footnotesize]
+  \draw[black!45,densely dashed] (0,0.15) -- (0,2.45);
+  \draw[black!65] (-10,0) -- (30,0);
+  \foreach \tick in {-10,0,10,20,30}{
+    \draw (\tick,0) -- (\tick,-.12);
+    \node[below,font=\scriptsize] at (\tick,-.12) {$\tick$};
+  }
+  \foreach \y/\lbl/\mean/\low/\high in
+    {2/{No legal list}/13.8/3.75/24.40,1/{Legal list}/4.5/-5.10/14.25}{
+    \node[anchor=east] at (-10.5,\y) {\lbl};
+    \draw[line width=.8pt] (\low,\y) -- (\high,\y);
+    \draw (\low,\y-.14) -- (\low,\y+.14);
+    \draw (\high,\y-.14) -- (\high,\y+.14);
+    \fill (\mean,\y) circle (1.7pt);
+  }
+  \node[below] at (10,-.82) {Agent score minus teacher score (points)};
+\end{tikzpicture}

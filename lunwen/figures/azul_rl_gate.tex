@@ -1,0 +1,42 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Azul RL gate (round 2): two RL runs from the round-1 model with the same deals, opponents and
+% settings; only the advantage baseline differs. Dev own score = mean own score against random,
+% greedy and the teacher on dev seeds 20000-20149 (300 games per opponent per point).
+% Data: select_value in ckpt/rl3a_mc/log.jsonl (MC baseline) and ckpt/rl3b_group/log.jsonl (group).
+% Compile: pdflatex azul_rl_gate.tex  (lmodern gives Latin Modern, as in the tectonic build of the report)
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=3.3in,
+  height=1.55in,
+  axis lines=left,
+  axis line style={black,-},
+  tick align=outside,
+  tick style={black},
+  tick label style={font=\scriptsize},
+  label style={font=\scriptsize},
+  xlabel={RL iteration},
+  ylabel={Dev own score},
+  xmin=-4, xmax=155,
+  ymin=60, ymax=69,
+  xtick={0,25,50,75,100,125,150},
+  ytick={60,62,64,66,68},
+  legend style={font=\scriptsize,draw=none,fill=none,at={(0.98,0.04)},anchor=south east},
+  legend cell align=left,
+  clip=false,
+]
+\addplot[black, line width=0.9pt, mark=*, mark size=1.5pt]
+  coordinates {(0,60.90) (10,61.37) (20,62.34) (30,63.31) (40,64.07) (50,64.57) (60,65.44) (70,66.75)
+               (80,66.45) (90,66.89) (100,67.89) (110,68.08) (120,67.50) (130,67.33) (140,68.48) (150,68.20)};
+\addlegendentry{Per-move Monte Carlo baseline}
+\addplot[gray!70!black, dashed, line width=0.9pt, mark=square*, mark size=1.4pt]
+  coordinates {(0,60.90) (10,60.69) (20,61.32) (30,61.90) (40,61.65)};
+\addlegendentry{Group baseline (as in round 1)}
+\end{axis}
+\end{tikzpicture}
+\end{document}

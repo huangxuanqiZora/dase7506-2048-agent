@@ -1,0 +1,3 @@
+# Chinese ablation figures and the paper's English 2048 figure.
+reportlab==4.4.9
+PyMuPDF==2.1

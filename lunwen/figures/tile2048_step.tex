@@ -1,0 +1,87 @@
+% One legal 2048 step in TileEnv: masking, single-merge slide, and random spawn.
+% Coordinates are in millimeters.
+\begin{tikzpicture}[
+  x=1mm, y=1mm,
+  stage/.style={font=\sffamily\bfseries\footnotesize},
+  note/.style={font=\sffamily\scriptsize},
+  subnote/.style={font=\sffamily\tiny, align=center},
+  board/.style={rectangle, rounded corners=.9mm, draw=black!45, fill=black!5, line width=.4pt},
+  cell/.style={rectangle, rounded corners=.4mm, minimum size=4.2mm,
+    inner sep=0pt, outer sep=0pt, line width=.35pt, font=\sffamily\bfseries\scriptsize},
+  empty/.style={cell, draw=black!25, fill=white},
+  t2/.style={cell, draw=black!35, fill=orange!10, text=black!85},
+  t4/.style={cell, draw=orange!45!black, fill=orange!24, text=black!85},
+  t8/.style={cell, draw=orange!60!black, fill=orange!48, text=black!90},
+  t16/.style={cell, draw=red!50!black, fill=orange!65!red!60, text=white},
+  t32/.style={cell, draw=red!55!black, fill=red!65!black!80, text=white},
+  merged/.style={t4, draw=blue!55!black, line width=.7pt},
+  spawn/.style={t2, draw=blue!55!black, dashed, line width=.7pt},
+  flow/.style={->, >=stealth, draw=black!75, line width=.6pt}
+]
+  % Stage headers
+  \node[stage] at (10,29.5) {Before move};
+  \node[stage] at (44,29.5) {Slide \& merge};
+  \node[stage] at (78,29.5) {After spawn};
+  \foreach \l/\r in {0.2/19.8,34.2/53.8,68.2/87.8}
+    \draw[black!35, line width=.35pt] (\l,27.0) -- (\r,27.0);
+
+  % Board 1 (x=0.1..19.9, y=5.6..25.4, center x=10, y=15.5)
+  \draw[board] (0.1,5.6) rectangle (19.9,25.4);
+  \foreach \y in {22.4,17.8,13.2,8.6} {
+    \foreach \x in {3.1,7.7,12.3,16.9} {
+      \node[empty] at (\x,\y) {};
+    }
+  }
+  \node[t2]  at (3.1,22.4)  {2};
+  \node[t2]  at (7.7,22.4)  {2};
+  \node[t4]  at (12.3,22.4) {4};
+  \node[t8]  at (16.9,22.4) {8};
+  \node[t4]  at (3.1,17.8)  {4};
+  \node[t8]  at (7.7,17.8)  {8};
+  \node[t16] at (12.3,17.8) {16};
+  \node[t32] at (16.9,17.8) {32};
+  \node[note] at (10,2.5) {\texttt{mask}: [0,1,1,1]};
+
+  % Arrow 1 (gap x=19.9..34.1 -> 14.2mm!)
+  \draw[flow] (21.5,15.5) -- (32.5,15.5);
+  \node[subnote] at (27.0,18.7) {\texttt{LEFT} (3)};
+  \node[subnote] at (27.0,12.2) {reward $+4$};
+
+  % Board 2 (x=34.1..53.9, center x=44)
+  \draw[board] (34.1,5.6) rectangle (53.9,25.4);
+  \foreach \y in {22.4,17.8,13.2,8.6} {
+    \foreach \x in {37.1,41.7,46.3,50.9} {
+      \node[empty] at (\x,\y) {};
+    }
+  }
+  \node[merged] at (37.1,22.4) {4};
+  \node[t4]     at (41.7,22.4) {4};
+  \node[t8]     at (46.3,22.4) {8};
+  \node[t4]     at (37.1,17.8) {4};
+  \node[t8]     at (41.7,17.8) {8};
+  \node[t16]    at (46.3,17.8) {16};
+  \node[t32]    at (50.9,17.8) {32};
+  \node[note] at (44,2.5) {single merge/tile};
+
+  % Arrow 2 (gap x=53.9..68.1 -> 14.2mm!)
+  \draw[flow] (55.5,15.5) -- (66.5,15.5);
+  \node[subnote] at (61.0,18.7) {spawn};
+  \node[subnote] at (61.0,12.0) {2 (90\%)\\4 (10\%)};
+
+  % Board 3 (x=68.1..87.9, center x=78)
+  \draw[board] (68.1,5.6) rectangle (87.9,25.4);
+  \foreach \y in {22.4,17.8,13.2,8.6} {
+    \foreach \x in {71.1,75.7,80.3,84.9} {
+      \node[empty] at (\x,\y) {};
+    }
+  }
+  \node[t4]    at (71.1,22.4) {4};
+  \node[t4]    at (75.7,22.4) {4};
+  \node[t8]    at (80.3,22.4) {8};
+  \node[t4]    at (71.1,17.8) {4};
+  \node[t8]    at (75.7,17.8) {8};
+  \node[t16]   at (80.3,17.8) {16};
+  \node[t32]   at (84.9,17.8) {32};
+  \node[spawn] at (71.1,13.2) {2};
+  \node[note] at (78,2.5) {\texttt{mask}: [1,1,1,1]};
+\end{tikzpicture}

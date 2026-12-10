@@ -1,0 +1,52 @@
+{
+  "max_steps": 2000,
+  "summary": {
+    "episode_count": 1,
+    "mean_score": 45640,
+    "median_score": 45640,
+    "max_tile": 4096,
+    "reach_2048_rate": 1,
+    "truncation_rate": 1,
+    "no_op_rate": 0.0
+  },
+  "episodes": [
+    {
+      "seed": 95000,
+      "score": 45640,
+      "max_tile": 4096,
+      "reached_2048": true,
+      "steps": 2000,
+      "no_op_count": 0,
+      "terminated": false,
+      "truncated": true,
+      "fallback_moves": 0
+    }
+  ],
+  "policy": "deployed",
+  "checkpoint": "..\\..\\..\\results\\models\\reach2048_single\\policy.pt",
+  "checkpoint_sha256": "c5168d81825061e25709b3ba87b1bcce4ff16587bffbb768f0b00092eb4524d6",
+  "game_source_sha256": "aea3f102b2ffe82eab7870816c7885fc9a728d66ab6126aa918987cd4bb0ec32",
+  "start_seed": 95000,
+  "seeds": 1,
+  "batch_size": 1,
+  "device": "cpu",
+  "torch_version": "2.7.1+cpu",
+  "matrix_dtypes": [
+    "float32"
+  ],
+  "precision": "float32",
+  "export": {
+    "source_sha256": "2ae7440f5f7b6eee30651e854e9ad403660108c90cb469d08fc8fee3664cf3b0",
+    "parent_sha256": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+    "td_sha256": "df9a94eaf444a44443f2b7b6e47f4049eedc5ea77d4ed8cf4af2f7992b65c99b",
+    "actions": [
+      "UP",
+      "RIGHT",
+      "DOWN",
+      "LEFT"
+    ],
+    "terminal_action": -1,
+    "lookahead_player_moves": 1
+  },
+  "paired": {}
+}
