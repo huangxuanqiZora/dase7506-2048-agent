@@ -1,0 +1,12 @@
+{
+  "checkpoint_sha256": "4c415db4d5439e4327fddf22d5b87d1f6fcae56a028d99eb175f80b54fe67de0",
+  "dev_sha256": "350d57eb9094edc069e1c35dea7ffd4068b14e341f142e7ff7c282c336960e43",
+  "rows": 17081,
+  "reference": "simple distillation teacher",
+  "policy_precision": "FP32, CUDA, batch 24",
+  "same_direction": 17028,
+  "different_direction_same_teacher_score": 53,
+  "lower_teacher_score": 0,
+  "lower_score_with_lost_immediate_merge": 0,
+  "max_teacher_score_regret": 0.0
+}

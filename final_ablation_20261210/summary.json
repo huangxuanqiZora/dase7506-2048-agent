@@ -1,0 +1,362 @@
+{
+  "protocol_sha256": "10726286409cce294959e83aee80f2a1a94f745b9942de834f0a459b8c60ed45",
+  "scorer_control_sha256": "6367e4900907181eb4b3b514d5159d30cdc85c1734759ecbd0ff59e8e776e94d",
+  "metrics": {
+    "released": {
+      "path": "reference_runs/full_qwen.json",
+      "sha256": "b62e5e603d624ccd302d71e16a22706acebe764cfa40ff3df49a0a4a0ce1b7a6",
+      "games": 200,
+      "reached": 190,
+      "rate": 0.95,
+      "rate_wilson_ci95": [
+        0.9104218518612253,
+        0.9726173543992356
+      ],
+      "mean_score": 40710.24,
+      "mean_steps": 1895.255,
+      "truncated": 149,
+      "max_tile_counts": {
+        "256": 1,
+        "512": 1,
+        "1024": 8,
+        "2048": 79,
+        "4096": 111
+      }
+    },
+    "no_tuples": {
+      "path": "feature_runs/no_tuples.json",
+      "sha256": "688cdd7cec426dc7a2636ddba83baef972bbda7eeaed56f91b9c6a514fb2d123",
+      "games": 200,
+      "reached": 0,
+      "rate": 0.0,
+      "rate_wilson_ci95": [
+        0.0,
+        0.018845326377265555
+      ],
+      "mean_score": 6339.62,
+      "mean_steps": 451.715,
+      "truncated": 0,
+      "max_tile_counts": {
+        "128": 8,
+        "256": 72,
+        "512": 102,
+        "1024": 18
+      }
+    },
+    "no_row": {
+      "path": "feature_runs/no_row.json",
+      "sha256": "19fc0a26e99e78157a45a99554ec6ba0eef523021b8e51920c17ac3556690c8b",
+      "games": 200,
+      "reached": 166,
+      "rate": 0.83,
+      "rate_wilson_ci95": [
+        0.7718411637168755,
+        0.8757209208741291
+      ],
+      "mean_score": 33606.18,
+      "mean_steps": 1717.485,
+      "truncated": 103,
+      "max_tile_counts": {
+        "512": 5,
+        "1024": 29,
+        "2048": 150,
+        "4096": 16
+      }
+    },
+    "no_gain": {
+      "path": "feature_runs/no_gain.json",
+      "sha256": "11b9c81fbdf3adf5688bb6c6542c5afca978e54fa022f3da9f13b742b756384f",
+      "games": 200,
+      "reached": 185,
+      "rate": 0.925,
+      "rate_wilson_ci95": [
+        0.8799563897637069,
+        0.9540250828156175
+      ],
+      "mean_score": 39942.28,
+      "mean_steps": 1877.14,
+      "truncated": 136,
+      "max_tile_counts": {
+        "512": 2,
+        "1024": 13,
+        "2048": 80,
+        "4096": 105
+      }
+    },
+    "no_goal": {
+      "path": "feature_runs/no_goal.json",
+      "sha256": "33ebfc0e5b859d805bb54470f4f421f0ace09f5f741c301ac5607dd9e91d1cef",
+      "games": 200,
+      "reached": 190,
+      "rate": 0.95,
+      "rate_wilson_ci95": [
+        0.9104218518612253,
+        0.9726173543992356
+      ],
+      "mean_score": 40506.6,
+      "mean_steps": 1888.3,
+      "truncated": 146,
+      "max_tile_counts": {
+        "256": 1,
+        "512": 1,
+        "1024": 8,
+        "2048": 80,
+        "4096": 110
+      }
+    },
+    "feature_sum": {
+      "path": "feature_runs/feature_sum.json",
+      "sha256": "e1e712218b304580dd5c76196f4974962753fd753d2cd0292cedaaa86664d871",
+      "games": 200,
+      "reached": 182,
+      "rate": 0.91,
+      "rate_wilson_ci95": [
+        0.8622342812328362,
+        0.9423125511378062
+      ],
+      "mean_score": 39753.06,
+      "mean_steps": 1863.025,
+      "truncated": 146,
+      "max_tile_counts": {
+        "256": 1,
+        "512": 3,
+        "1024": 14,
+        "2048": 77,
+        "4096": 105
+      }
+    },
+    "trained_td": {
+      "path": "reference_runs/trained_td_sum.json",
+      "sha256": "c6600eec255ec6638ce50117f2f886b21b033cf4429a94c914bfe85b94e07022",
+      "games": 200,
+      "reached": 182,
+      "rate": 0.91,
+      "rate_wilson_ci95": [
+        0.8622342812328362,
+        0.9423125511378062
+      ],
+      "mean_score": 39643.18,
+      "mean_steps": 1865.635,
+      "truncated": 142,
+      "max_tile_counts": {
+        "256": 1,
+        "1024": 17,
+        "2048": 83,
+        "4096": 99
+      }
+    },
+    "initial_td": {
+      "path": "reference_runs/initial_td_sum.json",
+      "sha256": "df22fe4ade77790f1846be2b5723d678c2138fe9ed4432d3437f0ba31e0433c7",
+      "games": 200,
+      "reached": 0,
+      "rate": 0.0,
+      "rate_wilson_ci95": [
+        0.0,
+        0.018845326377265555
+      ],
+      "mean_score": 6595.24,
+      "mean_steps": 464.815,
+      "truncated": 0,
+      "max_tile_counts": {
+        "128": 7,
+        "256": 63,
+        "512": 110,
+        "1024": 20
+      }
+    },
+    "refit_full": {
+      "path": "refit_runs/full.json",
+      "sha256": "0d6d68691c21b8c536f44c75b65487ef71b9a92cedda9bbde6f303140843d416",
+      "games": 200,
+      "reached": 190,
+      "rate": 0.95,
+      "rate_wilson_ci95": [
+        0.9104218518612253,
+        0.9726173543992356
+      ],
+      "mean_score": 40710.24,
+      "mean_steps": 1895.255,
+      "truncated": 149,
+      "max_tile_counts": {
+        "256": 1,
+        "512": 1,
+        "1024": 8,
+        "2048": 79,
+        "4096": 111
+      }
+    },
+    "refit_no_tuples": {
+      "path": "refit_runs/no_tuples.json",
+      "sha256": "ab5e6222dd4c6ad33ecc81fbb49eb3cfb0660228bbf289b3d62d1dc7fe9914b6",
+      "games": 200,
+      "reached": 0,
+      "rate": 0.0,
+      "rate_wilson_ci95": [
+        0.0,
+        0.018845326377265555
+      ],
+      "mean_score": 6919.1,
+      "mean_steps": 481.48,
+      "truncated": 0,
+      "max_tile_counts": {
+        "128": 5,
+        "256": 70,
+        "512": 96,
+        "1024": 29
+      }
+    },
+    "previous": {
+      "path": "reference_runs/previous_qwen.json",
+      "sha256": "6677a92cf0dcf5472c8ab65ceb055664d4c80cdb6d6fc36610d8f39bd0c600e4",
+      "games": 200,
+      "reached": 62,
+      "rate": 0.31,
+      "rate_wilson_ci95": [
+        0.24998944836078246,
+        0.3771717756625785
+      ],
+      "mean_score": 18134.0,
+      "mean_steps": 1016.98,
+      "truncated": 2,
+      "max_tile_counts": {
+        "128": 2,
+        "256": 6,
+        "512": 32,
+        "1024": 98,
+        "2048": 61,
+        "4096": 1
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "arm": "released",
+      "comparison_arm": "no_tuples",
+      "diff_pp": 95.0,
+      "ci95_low_pp": 91.5,
+      "ci95_high_pp": 98.0,
+      "only_arm_succeeded": 190,
+      "only_comparison_succeeded": 0,
+      "both_succeeded": 0,
+      "neither_succeeded": 10
+    },
+    {
+      "arm": "released",
+      "comparison_arm": "no_row",
+      "diff_pp": 12.0,
+      "ci95_low_pp": 6.5,
+      "ci95_high_pp": 18.0,
+      "only_arm_succeeded": 31,
+      "only_comparison_succeeded": 7,
+      "both_succeeded": 159,
+      "neither_succeeded": 3
+    },
+    {
+      "arm": "released",
+      "comparison_arm": "no_gain",
+      "diff_pp": 2.5,
+      "ci95_low_pp": -2.5,
+      "ci95_high_pp": 7.5,
+      "only_arm_succeeded": 15,
+      "only_comparison_succeeded": 10,
+      "both_succeeded": 175,
+      "neither_succeeded": 0
+    },
+    {
+      "arm": "released",
+      "comparison_arm": "no_goal",
+      "diff_pp": 0.0,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 0.0,
+      "only_arm_succeeded": 0,
+      "only_comparison_succeeded": 0,
+      "both_succeeded": 190,
+      "neither_succeeded": 10
+    },
+    {
+      "arm": "released",
+      "comparison_arm": "trained_td",
+      "diff_pp": 4.0,
+      "ci95_low_pp": -0.5,
+      "ci95_high_pp": 8.5,
+      "only_arm_succeeded": 15,
+      "only_comparison_succeeded": 7,
+      "both_succeeded": 175,
+      "neither_succeeded": 3
+    },
+    {
+      "arm": "released",
+      "comparison_arm": "previous",
+      "diff_pp": 64.0,
+      "ci95_low_pp": 56.49999999999999,
+      "ci95_high_pp": 71.0,
+      "only_arm_succeeded": 133,
+      "only_comparison_succeeded": 5,
+      "both_succeeded": 57,
+      "neither_succeeded": 5
+    },
+    {
+      "arm": "released",
+      "comparison_arm": "feature_sum",
+      "diff_pp": 4.0,
+      "ci95_low_pp": 0.5,
+      "ci95_high_pp": 8.0,
+      "only_arm_succeeded": 11,
+      "only_comparison_succeeded": 3,
+      "both_succeeded": 179,
+      "neither_succeeded": 7
+    },
+    {
+      "arm": "trained_td",
+      "comparison_arm": "initial_td",
+      "diff_pp": 91.0,
+      "ci95_low_pp": 87.0,
+      "ci95_high_pp": 94.5,
+      "only_arm_succeeded": 182,
+      "only_comparison_succeeded": 0,
+      "both_succeeded": 0,
+      "neither_succeeded": 18
+    },
+    {
+      "arm": "refit_full",
+      "comparison_arm": "refit_no_tuples",
+      "diff_pp": 95.0,
+      "ci95_low_pp": 91.5,
+      "ci95_high_pp": 98.0,
+      "only_arm_succeeded": 190,
+      "only_comparison_succeeded": 0,
+      "both_succeeded": 0,
+      "neither_succeeded": 10
+    }
+  ],
+  "differing_episode_records": {
+    "released_vs_refit_full": 0,
+    "feature_sum_vs_trained_td": 98
+  },
+  "protected_files_sha256": {
+    "results/models/reach2048_single/policy.pt": "c5168d81825061e25709b3ba87b1bcce4ff16587bffbb768f0b00092eb4524d6",
+    "experiments/reach80/td_qwen_mid/qwen.pt": "2ae7440f5f7b6eee30651e854e9ad403660108c90cb469d08fc8fee3664cf3b0",
+    "experiments/reach80/td_long/best.pt": "df9a94eaf444a44443f2b7b6e47f4049eedc5ea77d4ed8cf4af2f7992b65c99b",
+    "results/models/distilled_2048/policy.pt": "4c415db4d5439e4327fddf22d5b87d1f6fcae56a028d99eb175f80b54fe67de0",
+    "experiments/distill_afterstate/best.pt": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+    "experiments/distill_afterstate/training.json": "970e37a6ba446469c5a959c2c214f0c97c0f12c1d980375a5cef2508299ecde1",
+    "experiments/distill_benchmark/student.json": "d727d0f33087b5a3297d1672921ef6e8d436a5e24f347d971e59f47835093651",
+    "experiments/distill_benchmark/release.json": "aa26ff650786aae9b4dca7be406dc4d204f488105f584eaac263639f29ace69f",
+    "data\\dagger_d1aug_r1.npz": "231200c37ffa3f50a62f7c6384df122ba85c39506dfcd7aa10cdb640f1077a5e",
+    "data\\dagger_d1aug_r2.npz": "057bdb5715c6ab0abe626cf2c3925a134b413de1770114ccbf9db35997a30c1c",
+    "data\\teacher_d1aug_r0.npz": "faaa2c02182c19b8740051dac89cb6d96cfc709f53f131d32ed18a15403716c0",
+    "results\\eval_expectimax_d1.json": "9b0920e7add67c09ab1ed224f973412cc210a806d50ed64afdc955cc1ad0195c",
+    "results\\eval_greedy.json": "879d1d0ee4d22f64375cc88e17ab33b25c1dca7e9ed9492681b298f48b3b6feb",
+    "results\\eval_heuristic.json": "bebe6bc69e9f3e8111488a5a0c03434d027dd8b15459da98178a95410b760722",
+    "results\\eval_llm_rl_100.json": "82e3cdb9a8805a8d0da4febf91e504c25d1716ebba494c25b1dfdb43a99d415f",
+    "results\\eval_llm_zeroshot_100.json": "a16d374f3f748908e0830ca62c9616d79c2c25ee124db096337776ee82542849",
+    "results\\eval_random.json": "605ae4dc63199b693afad7142fefe83a3b1f599300dd3f883fcd26236d44ba67",
+    "results\\models\\llm_rl_qwen05b\\adapter_config.json": "a86cea128f8dad2d9a7ffca4fffe89aedc87f2ebe6d8438275febef7b36bcc11",
+    "results\\models\\llm_rl_qwen05b\\adapter_model.safetensors": "1ecdf2c7a14668dba6ba3ce01696969f00f0ca1140fb63b32bfc1df317f4188f",
+    "results\\models\\llm_rl_qwen05b\\tokenizer_config.json": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86",
+    "results\\models\\llm_rl_qwen05b\\train_meta.json": "b98091c6937753cb4f9f78c173c07ca7d10db8f4e6e240e5b347de8f199a7ffe",
+    "experiments/reach80/td_before.json": "72ad9cdd26199171b8fef2ba1d1d8cee6d13471ea7af8d7ffc14f293611d69b1",
+    "experiments/reach80/td_after.json": "a6d7937c4c0e37adb18367d19cfff7044533e804d773d735c88e38a85bdf4496"
+  }
+}
