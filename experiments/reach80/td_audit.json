@@ -1,0 +1,195 @@
+{
+  "protocol_sha256": "21f7386b1de69542bd0b5b5dda5d48ed1f8e90eb5a1995ad9f1e51a0d2809f23",
+  "release_sha256": "08aeba5156f58dfd8c49af083cfed976def5f00e7abf4de1bd18f08226b951a2",
+  "preservation_checks": {
+    "results/models/distilled_2048/policy.pt": "4c415db4d5439e4327fddf22d5b87d1f6fcae56a028d99eb175f80b54fe67de0",
+    "experiments/distill_afterstate/best.pt": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+    "experiments/distill_afterstate/training.json": "970e37a6ba446469c5a959c2c214f0c97c0f12c1d980375a5cef2508299ecde1",
+    "experiments/distill_benchmark/student.json": "d727d0f33087b5a3297d1672921ef6e8d436a5e24f347d971e59f47835093651",
+    "experiments/distill_benchmark/release.json": "aa26ff650786aae9b4dca7be406dc4d204f488105f584eaac263639f29ace69f",
+    "data\\dagger_d1aug_r1.npz": "231200c37ffa3f50a62f7c6384df122ba85c39506dfcd7aa10cdb640f1077a5e",
+    "data\\dagger_d1aug_r2.npz": "057bdb5715c6ab0abe626cf2c3925a134b413de1770114ccbf9db35997a30c1c",
+    "data\\teacher_d1aug_r0.npz": "faaa2c02182c19b8740051dac89cb6d96cfc709f53f131d32ed18a15403716c0",
+    "results\\eval_expectimax_d1.json": "9b0920e7add67c09ab1ed224f973412cc210a806d50ed64afdc955cc1ad0195c",
+    "results\\eval_greedy.json": "879d1d0ee4d22f64375cc88e17ab33b25c1dca7e9ed9492681b298f48b3b6feb",
+    "results\\eval_heuristic.json": "bebe6bc69e9f3e8111488a5a0c03434d027dd8b15459da98178a95410b760722",
+    "results\\eval_llm_rl_100.json": "82e3cdb9a8805a8d0da4febf91e504c25d1716ebba494c25b1dfdb43a99d415f",
+    "results\\eval_llm_zeroshot_100.json": "a16d374f3f748908e0830ca62c9616d79c2c25ee124db096337776ee82542849",
+    "results\\eval_random.json": "605ae4dc63199b693afad7142fefe83a3b1f599300dd3f883fcd26236d44ba67",
+    "results\\models\\llm_rl_qwen05b\\adapter_config.json": "a86cea128f8dad2d9a7ffca4fffe89aedc87f2ebe6d8438275febef7b36bcc11",
+    "results\\models\\llm_rl_qwen05b\\adapter_model.safetensors": "1ecdf2c7a14668dba6ba3ce01696969f00f0ca1140fb63b32bfc1df317f4188f",
+    "results\\models\\llm_rl_qwen05b\\tokenizer_config.json": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86",
+    "results\\models\\llm_rl_qwen05b\\train_meta.json": "b98091c6937753cb4f9f78c173c07ca7d10db8f4e6e240e5b347de8f199a7ffe"
+  },
+  "overlap_with_development_confirmation_test": false,
+  "tested_qwen_sha256": "c5168d81825061e25709b3ba87b1bcce4ff16587bffbb768f0b00092eb4524d6",
+  "independent_seed_range": [
+    95000,
+    95199
+  ],
+  "primary": {
+    "before": {
+      "path": "experiments/reach80/td_before.json",
+      "sha256": "72ad9cdd26199171b8fef2ba1d1d8cee6d13471ea7af8d7ffc14f293611d69b1",
+      "games": 200,
+      "reached": 61,
+      "rate": 0.305,
+      "rate_wilson_ci95": [
+        0.2453641563073518,
+        0.3719855209797817
+      ],
+      "mean_score": 18171.9,
+      "mean_steps": 1023.305,
+      "truncated": 1
+    },
+    "after": {
+      "path": "experiments/reach80/td_after.json",
+      "sha256": "a6d7937c4c0e37adb18367d19cfff7044533e804d773d735c88e38a85bdf4496",
+      "games": 200,
+      "reached": 182,
+      "rate": 0.91,
+      "rate_wilson_ci95": [
+        0.8622342812328362,
+        0.9423125511378062
+      ],
+      "mean_score": 39332.56,
+      "mean_steps": 1844.39,
+      "truncated": 133
+    },
+    "target": 0.8,
+    "achieved": true,
+    "improvement_percentage_points": 60.5,
+    "paired_bootstrap_ci95_percentage_points": [
+      52.5,
+      68.0
+    ],
+    "both_success": 53,
+    "gained": 129,
+    "lost": 8,
+    "neither": 10
+  },
+  "TD_teacher_vs_original": {
+    "before": {
+      "path": "experiments/reach80/td_before.json",
+      "sha256": "72ad9cdd26199171b8fef2ba1d1d8cee6d13471ea7af8d7ffc14f293611d69b1",
+      "games": 200,
+      "reached": 61,
+      "rate": 0.305,
+      "rate_wilson_ci95": [
+        0.2453641563073518,
+        0.3719855209797817
+      ],
+      "mean_score": 18171.9,
+      "mean_steps": 1023.305,
+      "truncated": 1
+    },
+    "after": {
+      "path": "experiments/reach80/td_teacher_test.json",
+      "sha256": "2f160ff5c7a6778eeef9a47c4b2bd9a7ada4403c78021122c5b22a0e7d6831b9",
+      "games": 200,
+      "reached": 183,
+      "rate": 0.915,
+      "rate_wilson_ci95": [
+        0.8681041292843459,
+        0.9462542498225237
+      ],
+      "mean_score": 39760.34,
+      "mean_steps": 1859.155,
+      "truncated": 145
+    },
+    "target": 0.8,
+    "achieved": true,
+    "improvement_percentage_points": 61.0,
+    "paired_bootstrap_ci95_percentage_points": [
+      53.5,
+      68.5
+    ],
+    "both_success": 54,
+    "gained": 129,
+    "lost": 7,
+    "neither": 10
+  },
+  "Qwen_vs_TD_teacher": {
+    "before": {
+      "path": "experiments/reach80/td_teacher_test.json",
+      "sha256": "2f160ff5c7a6778eeef9a47c4b2bd9a7ada4403c78021122c5b22a0e7d6831b9",
+      "games": 200,
+      "reached": 183,
+      "rate": 0.915,
+      "rate_wilson_ci95": [
+        0.8681041292843459,
+        0.9462542498225237
+      ],
+      "mean_score": 39760.34,
+      "mean_steps": 1859.155,
+      "truncated": 145
+    },
+    "after": {
+      "path": "experiments/reach80/td_after.json",
+      "sha256": "a6d7937c4c0e37adb18367d19cfff7044533e804d773d735c88e38a85bdf4496",
+      "games": 200,
+      "reached": 182,
+      "rate": 0.91,
+      "rate_wilson_ci95": [
+        0.8622342812328362,
+        0.9423125511378062
+      ],
+      "mean_score": 39332.56,
+      "mean_steps": 1844.39,
+      "truncated": 133
+    },
+    "target": 0.8,
+    "achieved": true,
+    "improvement_percentage_points": -0.5,
+    "paired_bootstrap_ci95_percentage_points": [
+      -5.0,
+      4.5
+    ],
+    "both_success": 171,
+    "gained": 11,
+    "lost": 12,
+    "neither": 6
+  },
+  "four_ply_reference_vs_original": {
+    "before": {
+      "path": "experiments/reach80/td_before.json",
+      "sha256": "72ad9cdd26199171b8fef2ba1d1d8cee6d13471ea7af8d7ffc14f293611d69b1",
+      "games": 200,
+      "reached": 61,
+      "rate": 0.305,
+      "rate_wilson_ci95": [
+        0.2453641563073518,
+        0.3719855209797817
+      ],
+      "mean_score": 18171.9,
+      "mean_steps": 1023.305,
+      "truncated": 1
+    },
+    "after": {
+      "path": "experiments/reach80/td_search_reference.json",
+      "sha256": "1c59a40d76ead5735b991d9ca9901b297af7e228077d8a02bbab533ace9f1e47",
+      "games": 200,
+      "reached": 200,
+      "rate": 1.0,
+      "rate_wilson_ci95": [
+        0.9811546736227346,
+        1.0
+      ],
+      "mean_score": 44696.24,
+      "mean_steps": 1994.82,
+      "truncated": 194
+    },
+    "target": 0.8,
+    "achieved": true,
+    "improvement_percentage_points": 69.5,
+    "paired_bootstrap_ci95_percentage_points": [
+      63.0,
+      75.5
+    ],
+    "both_success": 61,
+    "gained": 139,
+    "lost": 0,
+    "neither": 0
+  },
+  "training_notes": "196608 self-play games contribute to the selected TD weights. Atomic update ordering may vary across reruns. The source reconstruction note is in td_long/selection.json."
+}

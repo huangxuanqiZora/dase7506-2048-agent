@@ -1,0 +1,16 @@
+{
+  "native_qwen_checkpoint_sha256": "5dad77fe84848137f5ecbd9fd69a8fb88e931c51436d50335f000dc786e82ce3",
+  "residual_sha256": "a39111b5bc7a119e761369d15e1e5d07979aa9865b79c3c0d175e74e3b39f41d",
+  "episodes_sha256": "4e99a9d58c8d4fb293dea57470f383415e41cb22070f0910cf125a424998daaf",
+  "reexport_sha256": "0b86f7646e701dfe72ae43d5ab5b33d23f2b1d8906b203a2f8578bf4f81848a0",
+  "byte_identical_reexport": true,
+  "training_games": 816,
+  "training_wins": 564,
+  "diagnostic_validation_games": 144,
+  "diagnostic_validation_wins": 98,
+  "total_games": 960,
+  "total_wins": 662,
+  "seed_min": 71536,
+  "seed_max": 72495,
+  "command": "python -m src.train_reach_value --restore experiments/reach80/value/value.pt --residual experiments/reach80/value_onpolicy/residual.npy --out <fresh_dir>"
+}

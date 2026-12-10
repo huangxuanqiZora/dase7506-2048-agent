@@ -1,0 +1,111 @@
+{
+  "first": {
+    "run": "experiments\\reach80\\td_tc_stable",
+    "all_episode_ids": [
+      262000,
+      327535
+    ],
+    "all_games": 65536,
+    "selected_games": 65536,
+    "selected_seed_range": [
+      262000,
+      327535
+    ],
+    "training_archive_sha256": "7b5a315e3c2ce0e9255da95c9a3fa91c2dd5ca9d4d6bd71951a88c9c6bf8e880",
+    "visit_count": 80696945,
+    "reached_in_selected_selfplay": 28486,
+    "best_sha256": "b28a9c14da06d3e7271e2be9068310d4a93f12b6febbcbaa6ccf880c214b445e",
+    "record_sha256": "0e8708eb53361b47bd816209545e189b386362dc49ce5143e7995addeabc937a",
+    "dev_report_sha256": "3267ed0c21b85f78127c33c2bcd3ba262dc87b0076462f6cbbb866219328fbc5"
+  },
+  "second": {
+    "run": "experiments\\reach80\\td_long",
+    "all_episode_ids": [
+      330000,
+      592143
+    ],
+    "all_games": 262144,
+    "selected_games": 131072,
+    "selected_seed_range": [
+      330000,
+      461071
+    ],
+    "training_archive_sha256": "e4436e46ac5b309f7b6b8648347efc149a5ecc188d3540ae3a35972aee45a6e1",
+    "visit_count": 234569820,
+    "reached_in_selected_selfplay": 113389,
+    "best_sha256": "df9a94eaf444a44443f2b7b6e47f4049eedc5ea77d4ed8cf4af2f7992b65c99b",
+    "record_sha256": "53a7acb08548939bf01e67a0974045d6349e41d3208f9b4c7c0d6d80d2f43f0c",
+    "dev_report_sha256": "45d175bd472bbd810ec7b414266b57d6a66f13222f02f61f0b6b0b72225f3dfb",
+    "subsequent_training_seeds_excluded_from_checkpoint": [
+      461072,
+      592143
+    ]
+  },
+  "inherited_native_qwen_sha256": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+  "fitted_row_qwen_sha256": "5dad77fe84848137f5ecbd9fd69a8fb88e931c51436d50335f000dc786e82ce3",
+  "fixed_row_base_sha256": "1569b493b36a809a81246f9e4063ce3a10be2b4984a515a100ca00f482908f43",
+  "selected_selfplay_games": 196608,
+  "total_selfplay_games_in_two_runs": 327680,
+  "selected_visits": 315266765,
+  "selection": "maximum fraction attaining 2048 on 76000..76063, ties by mean score",
+  "development": {
+    "episode_count": 64,
+    "mean_score": 42178,
+    "median_score": 45688.0,
+    "max_tile": 4096,
+    "reach_2048_rate": 0.96875,
+    "truncation_rate": 0.8125,
+    "no_op_rate": 0.0
+  },
+  "saved_configuration": {
+    "patterns": [
+      [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      [
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    ],
+    "radix": 12,
+    "optimistic": 3000.0,
+    "base_scale": 0.003,
+    "goal_bonus": 4000.0,
+    "temporal_coherence": true,
+    "td_clip": 10000.0
+  },
+  "terminal_horizon": 2000,
+  "update": "CUDA asynchronous TD(0) with temporal coherence; FP32 atomic updates may vary in order between training runs",
+  "unrelated_experiments": "The 192 demonstration episodes (120000..120191) and demo warm start were a separate candidate. No demonstration weights used in the selected self-play model.",
+  "source_snapshot": {
+    "reach_td.py": "3a4ea881ba90e9fe1df09332a33d1d95174d44a063ce3fc7aac4ea379d429d5f",
+    "reach_td_kernel.cu": "390b9c26ba30f2ffafe2da2966f8f1b2eeb021426bd67b7404250800d9e3d946",
+    "reach_td_kernel.py": "d8d20098c034e2024777da73afaaaaf41c026abd2224ad6cd59da153ea82358e"
+  },
+  "source_note": "Training CLI snapshot taken from unchanged file. CUDA launcher and kernel reconstructed after the run from the author's patches; byte hashes were not recorded at process launch."
+}

@@ -1,0 +1,817 @@
+{
+  "args": {
+    "rows": "experiments\\reach80\\value\\rows.npy",
+    "start": 72660,
+    "games": 160,
+    "depth": 3,
+    "threads": 4,
+    "student": "experiments\\reach80\\direct_warmup\\policy.pt",
+    "out": "experiments\\reach80\\direct_dagger_labels"
+  },
+  "row_sha256": "1569b493b36a809a81246f9e4063ce3a10be2b4984a515a100ca00f482908f43",
+  "games": {
+    "72757": {
+      "win": false,
+      "steps": 65,
+      "score": 448
+    },
+    "72662": {
+      "win": false,
+      "steps": 94,
+      "score": 708
+    },
+    "72739": {
+      "win": false,
+      "steps": 107,
+      "score": 884
+    },
+    "72727": {
+      "win": false,
+      "steps": 111,
+      "score": 856
+    },
+    "72801": {
+      "win": false,
+      "steps": 111,
+      "score": 916
+    },
+    "72800": {
+      "win": false,
+      "steps": 113,
+      "score": 1136
+    },
+    "72788": {
+      "win": false,
+      "steps": 133,
+      "score": 1308
+    },
+    "72769": {
+      "win": false,
+      "steps": 149,
+      "score": 1432
+    },
+    "72803": {
+      "win": false,
+      "steps": 156,
+      "score": 1512
+    },
+    "72738": {
+      "win": false,
+      "steps": 168,
+      "score": 1656
+    },
+    "72747": {
+      "win": false,
+      "steps": 169,
+      "score": 1828
+    },
+    "72730": {
+      "win": false,
+      "steps": 171,
+      "score": 1844
+    },
+    "72678": {
+      "win": false,
+      "steps": 200,
+      "score": 2140
+    },
+    "72761": {
+      "win": false,
+      "steps": 201,
+      "score": 2144
+    },
+    "72733": {
+      "win": false,
+      "steps": 221,
+      "score": 2788
+    },
+    "72677": {
+      "win": false,
+      "steps": 226,
+      "score": 2768
+    },
+    "72694": {
+      "win": false,
+      "steps": 230,
+      "score": 2720
+    },
+    "72706": {
+      "win": false,
+      "steps": 231,
+      "score": 2792
+    },
+    "72725": {
+      "win": false,
+      "steps": 256,
+      "score": 3116
+    },
+    "72661": {
+      "win": false,
+      "steps": 261,
+      "score": 3188
+    },
+    "72818": {
+      "win": false,
+      "steps": 271,
+      "score": 3312
+    },
+    "72780": {
+      "win": false,
+      "steps": 272,
+      "score": 3340
+    },
+    "72808": {
+      "win": false,
+      "steps": 279,
+      "score": 3476
+    },
+    "72717": {
+      "win": false,
+      "steps": 285,
+      "score": 4284
+    },
+    "72791": {
+      "win": false,
+      "steps": 290,
+      "score": 3480
+    },
+    "72814": {
+      "win": false,
+      "steps": 307,
+      "score": 4560
+    },
+    "72669": {
+      "win": false,
+      "steps": 322,
+      "score": 4676
+    },
+    "72749": {
+      "win": false,
+      "steps": 328,
+      "score": 4820
+    },
+    "72807": {
+      "win": false,
+      "steps": 328,
+      "score": 4760
+    },
+    "72665": {
+      "win": false,
+      "steps": 329,
+      "score": 4040
+    },
+    "72737": {
+      "win": false,
+      "steps": 333,
+      "score": 4776
+    },
+    "72732": {
+      "win": false,
+      "steps": 336,
+      "score": 4116
+    },
+    "72696": {
+      "win": false,
+      "steps": 343,
+      "score": 4924
+    },
+    "72790": {
+      "win": false,
+      "steps": 345,
+      "score": 5080
+    },
+    "72668": {
+      "win": false,
+      "steps": 347,
+      "score": 4988
+    },
+    "72787": {
+      "win": false,
+      "steps": 352,
+      "score": 5016
+    },
+    "72778": {
+      "win": false,
+      "steps": 366,
+      "score": 4908
+    },
+    "72815": {
+      "win": false,
+      "steps": 379,
+      "score": 5664
+    },
+    "72709": {
+      "win": false,
+      "steps": 387,
+      "score": 5628
+    },
+    "72762": {
+      "win": false,
+      "steps": 388,
+      "score": 5476
+    },
+    "72792": {
+      "win": false,
+      "steps": 395,
+      "score": 5620
+    },
+    "72719": {
+      "win": false,
+      "steps": 397,
+      "score": 6052
+    },
+    "72776": {
+      "win": false,
+      "steps": 401,
+      "score": 5820
+    },
+    "72786": {
+      "win": false,
+      "steps": 440,
+      "score": 6680
+    },
+    "72729": {
+      "win": false,
+      "steps": 450,
+      "score": 6588
+    },
+    "72720": {
+      "win": false,
+      "steps": 452,
+      "score": 6364
+    },
+    "72689": {
+      "win": false,
+      "steps": 455,
+      "score": 6508
+    },
+    "72734": {
+      "win": false,
+      "steps": 462,
+      "score": 6852
+    },
+    "72741": {
+      "win": false,
+      "steps": 466,
+      "score": 6868
+    },
+    "72767": {
+      "win": false,
+      "steps": 473,
+      "score": 7140
+    },
+    "72766": {
+      "win": false,
+      "steps": 475,
+      "score": 6796
+    },
+    "72723": {
+      "win": false,
+      "steps": 480,
+      "score": 7028
+    },
+    "72695": {
+      "win": false,
+      "steps": 482,
+      "score": 6872
+    },
+    "72753": {
+      "win": false,
+      "steps": 484,
+      "score": 7112
+    },
+    "72798": {
+      "win": false,
+      "steps": 484,
+      "score": 6868
+    },
+    "72799": {
+      "win": false,
+      "steps": 486,
+      "score": 7160
+    },
+    "72782": {
+      "win": false,
+      "steps": 491,
+      "score": 7276
+    },
+    "72681": {
+      "win": false,
+      "steps": 492,
+      "score": 7148
+    },
+    "72812": {
+      "win": false,
+      "steps": 503,
+      "score": 7260
+    },
+    "72670": {
+      "win": false,
+      "steps": 505,
+      "score": 7288
+    },
+    "72705": {
+      "win": false,
+      "steps": 508,
+      "score": 7360
+    },
+    "72686": {
+      "win": false,
+      "steps": 510,
+      "score": 7324
+    },
+    "72688": {
+      "win": false,
+      "steps": 510,
+      "score": 7380
+    },
+    "72773": {
+      "win": false,
+      "steps": 527,
+      "score": 7612
+    },
+    "72760": {
+      "win": false,
+      "steps": 530,
+      "score": 7584
+    },
+    "72797": {
+      "win": false,
+      "steps": 530,
+      "score": 7560
+    },
+    "72755": {
+      "win": false,
+      "steps": 531,
+      "score": 7588
+    },
+    "72702": {
+      "win": false,
+      "steps": 532,
+      "score": 7696
+    },
+    "72663": {
+      "win": false,
+      "steps": 536,
+      "score": 7612
+    },
+    "72701": {
+      "win": false,
+      "steps": 551,
+      "score": 7900
+    },
+    "72687": {
+      "win": false,
+      "steps": 556,
+      "score": 9704
+    },
+    "72781": {
+      "win": false,
+      "steps": 557,
+      "score": 7944
+    },
+    "72794": {
+      "win": false,
+      "steps": 569,
+      "score": 9904
+    },
+    "72805": {
+      "win": false,
+      "steps": 569,
+      "score": 8140
+    },
+    "72673": {
+      "win": false,
+      "steps": 572,
+      "score": 8088
+    },
+    "72713": {
+      "win": false,
+      "steps": 585,
+      "score": 8252
+    },
+    "72718": {
+      "win": false,
+      "steps": 588,
+      "score": 10232
+    },
+    "72724": {
+      "win": false,
+      "steps": 592,
+      "score": 10264
+    },
+    "72728": {
+      "win": false,
+      "steps": 593,
+      "score": 8748
+    },
+    "72671": {
+      "win": false,
+      "steps": 601,
+      "score": 10356
+    },
+    "72660": {
+      "win": false,
+      "steps": 617,
+      "score": 10604
+    },
+    "72793": {
+      "win": false,
+      "steps": 625,
+      "score": 10636
+    },
+    "72819": {
+      "win": false,
+      "steps": 632,
+      "score": 10800
+    },
+    "72722": {
+      "win": false,
+      "steps": 651,
+      "score": 10940
+    },
+    "72745": {
+      "win": false,
+      "steps": 659,
+      "score": 11096
+    },
+    "72708": {
+      "win": false,
+      "steps": 663,
+      "score": 11340
+    },
+    "72789": {
+      "win": false,
+      "steps": 665,
+      "score": 11392
+    },
+    "72707": {
+      "win": false,
+      "steps": 667,
+      "score": 9664
+    },
+    "72699": {
+      "win": false,
+      "steps": 674,
+      "score": 11244
+    },
+    "72711": {
+      "win": false,
+      "steps": 705,
+      "score": 11668
+    },
+    "72743": {
+      "win": false,
+      "steps": 711,
+      "score": 11952
+    },
+    "72754": {
+      "win": false,
+      "steps": 714,
+      "score": 12132
+    },
+    "72764": {
+      "win": false,
+      "steps": 722,
+      "score": 13176
+    },
+    "72806": {
+      "win": false,
+      "steps": 732,
+      "score": 12296
+    },
+    "72804": {
+      "win": false,
+      "steps": 739,
+      "score": 12444
+    },
+    "72779": {
+      "win": false,
+      "steps": 740,
+      "score": 12684
+    },
+    "72682": {
+      "win": false,
+      "steps": 747,
+      "score": 12604
+    },
+    "72712": {
+      "win": false,
+      "steps": 759,
+      "score": 12600
+    },
+    "72714": {
+      "win": false,
+      "steps": 763,
+      "score": 12860
+    },
+    "72692": {
+      "win": false,
+      "steps": 764,
+      "score": 12552
+    },
+    "72795": {
+      "win": false,
+      "steps": 770,
+      "score": 12808
+    },
+    "72756": {
+      "win": false,
+      "steps": 771,
+      "score": 13576
+    },
+    "72748": {
+      "win": false,
+      "steps": 786,
+      "score": 12960
+    },
+    "72802": {
+      "win": false,
+      "steps": 801,
+      "score": 13084
+    },
+    "72679": {
+      "win": false,
+      "steps": 823,
+      "score": 14180
+    },
+    "72752": {
+      "win": false,
+      "steps": 830,
+      "score": 14224
+    },
+    "72674": {
+      "win": false,
+      "steps": 842,
+      "score": 14496
+    },
+    "72691": {
+      "win": false,
+      "steps": 864,
+      "score": 14676
+    },
+    "72809": {
+      "win": false,
+      "steps": 873,
+      "score": 14268
+    },
+    "72710": {
+      "win": false,
+      "steps": 875,
+      "score": 15064
+    },
+    "72685": {
+      "win": false,
+      "steps": 877,
+      "score": 15176
+    },
+    "72698": {
+      "win": false,
+      "steps": 883,
+      "score": 14608
+    },
+    "72771": {
+      "win": false,
+      "steps": 885,
+      "score": 14952
+    },
+    "72703": {
+      "win": false,
+      "steps": 893,
+      "score": 15412
+    },
+    "72736": {
+      "win": false,
+      "steps": 897,
+      "score": 14744
+    },
+    "72744": {
+      "win": false,
+      "steps": 897,
+      "score": 15424
+    },
+    "72816": {
+      "win": false,
+      "steps": 909,
+      "score": 15724
+    },
+    "72675": {
+      "win": false,
+      "steps": 921,
+      "score": 15920
+    },
+    "72666": {
+      "win": false,
+      "steps": 929,
+      "score": 15500
+    },
+    "72726": {
+      "win": false,
+      "steps": 934,
+      "score": 15788
+    },
+    "72811": {
+      "win": false,
+      "steps": 936,
+      "score": 16044
+    },
+    "72680": {
+      "win": false,
+      "steps": 940,
+      "score": 16132
+    },
+    "72758": {
+      "win": true,
+      "steps": 945,
+      "score": 20164
+    },
+    "72772": {
+      "win": false,
+      "steps": 948,
+      "score": 16092
+    },
+    "72765": {
+      "win": false,
+      "steps": 954,
+      "score": 16192
+    },
+    "72817": {
+      "win": false,
+      "steps": 956,
+      "score": 16192
+    },
+    "72715": {
+      "win": true,
+      "steps": 964,
+      "score": 20288
+    },
+    "72684": {
+      "win": false,
+      "steps": 968,
+      "score": 16312
+    },
+    "72664": {
+      "win": true,
+      "steps": 971,
+      "score": 20440
+    },
+    "72700": {
+      "win": false,
+      "steps": 974,
+      "score": 16464
+    },
+    "72775": {
+      "win": false,
+      "steps": 977,
+      "score": 16452
+    },
+    "72693": {
+      "win": false,
+      "steps": 983,
+      "score": 16432
+    },
+    "72750": {
+      "win": false,
+      "steps": 983,
+      "score": 16584
+    },
+    "72783": {
+      "win": false,
+      "steps": 986,
+      "score": 16516
+    },
+    "72751": {
+      "win": false,
+      "steps": 987,
+      "score": 16532
+    },
+    "72763": {
+      "win": false,
+      "steps": 997,
+      "score": 16996
+    },
+    "72796": {
+      "win": true,
+      "steps": 997,
+      "score": 20620
+    },
+    "72690": {
+      "win": false,
+      "steps": 1000,
+      "score": 16824
+    },
+    "72759": {
+      "win": true,
+      "steps": 1005,
+      "score": 20812
+    },
+    "72716": {
+      "win": true,
+      "steps": 1008,
+      "score": 21040
+    },
+    "72774": {
+      "win": false,
+      "steps": 1008,
+      "score": 16920
+    },
+    "72742": {
+      "win": true,
+      "steps": 1012,
+      "score": 20996
+    },
+    "72746": {
+      "win": false,
+      "steps": 1018,
+      "score": 16960
+    },
+    "72676": {
+      "win": false,
+      "steps": 1021,
+      "score": 17224
+    },
+    "72731": {
+      "win": false,
+      "steps": 1021,
+      "score": 17144
+    },
+    "72785": {
+      "win": false,
+      "steps": 1024,
+      "score": 17112
+    },
+    "72721": {
+      "win": false,
+      "steps": 1027,
+      "score": 17268
+    },
+    "72768": {
+      "win": false,
+      "steps": 1033,
+      "score": 17132
+    },
+    "72777": {
+      "win": false,
+      "steps": 1040,
+      "score": 17624
+    },
+    "72704": {
+      "win": true,
+      "steps": 1055,
+      "score": 21364
+    },
+    "72683": {
+      "win": false,
+      "steps": 1056,
+      "score": 17812
+    },
+    "72672": {
+      "win": true,
+      "steps": 1070,
+      "score": 21692
+    },
+    "72740": {
+      "win": false,
+      "steps": 1071,
+      "score": 17876
+    },
+    "72784": {
+      "win": true,
+      "steps": 1071,
+      "score": 22016
+    },
+    "72770": {
+      "win": false,
+      "steps": 1074,
+      "score": 18064
+    },
+    "72810": {
+      "win": false,
+      "steps": 1088,
+      "score": 18692
+    },
+    "72813": {
+      "win": false,
+      "steps": 1115,
+      "score": 18372
+    },
+    "72667": {
+      "win": false,
+      "steps": 1121,
+      "score": 18584
+    },
+    "72735": {
+      "win": false,
+      "steps": 1126,
+      "score": 19428
+    },
+    "72697": {
+      "win": false,
+      "steps": 1138,
+      "score": 19488
+    }
+  },
+  "reached": 10,
+  "total": 160,
+  "boards": 102157
+}

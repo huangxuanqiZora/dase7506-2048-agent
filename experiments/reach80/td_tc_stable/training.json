@@ -1,0 +1,154 @@
+{
+  "args": {
+    "out": "experiments\\reach80\\td_tc_stable",
+    "base": "experiments\\reach80\\value\\rows.npy",
+    "resume": null,
+    "warm_table": null,
+    "fit_demos": null,
+    "demo_updates": 1800,
+    "start_seed": 262000,
+    "games": 65536,
+    "chunk": 64,
+    "check_every": 8192,
+    "base_scale": 0.003,
+    "optimistic": 3000.0,
+    "goal_bonus": 4000.0,
+    "alpha": 0.012,
+    "epsilon": 0.001,
+    "tc": true
+  },
+  "initial_table_sha256": "1569b493b36a809a81246f9e4063ce3a10be2b4984a515a100ca00f482908f43",
+  "device": "NVIDIA GeForce RTX 5070",
+  "resume_sha256": null,
+  "training_seed_range": [
+    262000,
+    327535
+  ],
+  "development_seeds": [
+    76000,
+    76063
+  ],
+  "history": [
+    {
+      "games": 8192,
+      "selfplay_last_chunk_rate": 0.4375,
+      "development": {
+        "episode_count": 64,
+        "mean_score": 20062.625,
+        "median_score": 17446.0,
+        "max_tile": 2048,
+        "reach_2048_rate": 0.375,
+        "truncation_rate": 0.015625,
+        "no_op_rate": 0.0
+      },
+      "elapsed_seconds": 2.881220100003702,
+      "eval_seconds": 5.283296800000244
+    },
+    {
+      "games": 16384,
+      "selfplay_last_chunk_rate": 0.421875,
+      "development": {
+        "episode_count": 64,
+        "mean_score": 22703.6875,
+        "median_score": 19576.0,
+        "max_tile": 2048,
+        "reach_2048_rate": 0.453125,
+        "truncation_rate": 0.046875,
+        "no_op_rate": 0.0
+      },
+      "elapsed_seconds": 11.72909410000284,
+      "eval_seconds": 5.833161399998062
+    },
+    {
+      "games": 24576,
+      "selfplay_last_chunk_rate": 0.5,
+      "development": {
+        "episode_count": 64,
+        "mean_score": 24485.625,
+        "median_score": 23144.0,
+        "max_tile": 4096,
+        "reach_2048_rate": 0.515625,
+        "truncation_rate": 0.0625,
+        "no_op_rate": 0.0
+      },
+      "elapsed_seconds": 21.254044400004204,
+      "eval_seconds": 6.146141699995496
+    },
+    {
+      "games": 32768,
+      "selfplay_last_chunk_rate": 0.421875,
+      "development": {
+        "episode_count": 64,
+        "mean_score": 25133,
+        "median_score": 26564.0,
+        "max_tile": 4096,
+        "reach_2048_rate": 0.546875,
+        "truncation_rate": 0.15625,
+        "no_op_rate": 0.0
+      },
+      "elapsed_seconds": 31.127094000003126,
+      "eval_seconds": 6.687137499997334
+    },
+    {
+      "games": 40960,
+      "selfplay_last_chunk_rate": 0.40625,
+      "development": {
+        "episode_count": 64,
+        "mean_score": 23532.625,
+        "median_score": 19962.0,
+        "max_tile": 4096,
+        "reach_2048_rate": 0.421875,
+        "truncation_rate": 0.171875,
+        "no_op_rate": 0.0
+      },
+      "elapsed_seconds": 41.64904370000295,
+      "eval_seconds": 5.98342920000141
+    },
+    {
+      "games": 49152,
+      "selfplay_last_chunk_rate": 0.40625,
+      "development": {
+        "episode_count": 64,
+        "mean_score": 24550.1875,
+        "median_score": 21894.0,
+        "max_tile": 4096,
+        "reach_2048_rate": 0.5,
+        "truncation_rate": 0.078125,
+        "no_op_rate": 0.0
+      },
+      "elapsed_seconds": 51.39630150000448,
+      "eval_seconds": 6.279460199999448
+    },
+    {
+      "games": 57344,
+      "selfplay_last_chunk_rate": 0.40625,
+      "development": {
+        "episode_count": 64,
+        "mean_score": 26260.5625,
+        "median_score": 25062.0,
+        "max_tile": 4096,
+        "reach_2048_rate": 0.515625,
+        "truncation_rate": 0.125,
+        "no_op_rate": 0.0
+      },
+      "elapsed_seconds": 61.53353870000137,
+      "eval_seconds": 6.458243799999764
+    },
+    {
+      "games": 65536,
+      "selfplay_last_chunk_rate": 0.5625,
+      "development": {
+        "episode_count": 64,
+        "mean_score": 29302.4375,
+        "median_score": 34742.0,
+        "max_tile": 4096,
+        "reach_2048_rate": 0.625,
+        "truncation_rate": 0.3125,
+        "no_op_rate": 0.0
+      },
+      "elapsed_seconds": 71.7005580000041,
+      "eval_seconds": 7.049190300000191
+    }
+  ],
+  "best_games": 65536
+}

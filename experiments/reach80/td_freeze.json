@@ -1,0 +1,38 @@
+{
+  "frozen_utc": "2026-12-09T22:12:30.585987+00:00",
+  "target": 0.8,
+  "max_steps": 2000,
+  "primary": "Qwen + learned single-slide features",
+  "parent": "results/models/distilled_2048/policy.pt",
+  "after": "results/models/reach2048_single/policy.pt",
+  "teacher": "experiments/reach80/td_long/best.pt",
+  "search_reference": "results/models/reach2048/policy.json",
+  "primary_comparison": "original deployed Qwen versus GPU-finetuned single-move Qwen; both see board and legal moves; 200 matching new seeds",
+  "episode_splits_inclusive": {
+    "test": [
+      95000,
+      95199
+    ],
+    "confirmation": [
+      79000,
+      79095
+    ],
+    "development": [
+      76000,
+      76063
+    ]
+  },
+  "confirmed_qwen_wins": 85,
+  "confirmed_td_wins": 91,
+  "frozen_sha256": {
+    "results/models/distilled_2048/policy.pt": "4c415db4d5439e4327fddf22d5b87d1f6fcae56a028d99eb175f80b54fe67de0",
+    "results/models/reach2048_single/policy.pt": "c5168d81825061e25709b3ba87b1bcce4ff16587bffbb768f0b00092eb4524d6",
+    "experiments/reach80/td_long/best.pt": "df9a94eaf444a44443f2b7b6e47f4049eedc5ea77d4ed8cf4af2f7992b65c99b",
+    "results/models/reach2048/policy.json": "56520ea48fffcf9124144552218d609873b127922e7c9bd96b417fe2df8d6f70"
+  },
+  "plans_sha256": {
+    "td_protocol.json": "10e011351cbedc755f2ee87419bf1340dbfb3061fd4711dc5c5ec7b6190f17a5",
+    "td_qwen_protocol.json": "a27c7caf029a127309303c174dcd371e4cc982f64bc38c7b6bd2cae0e3f8563c",
+    "td_training_budget.json": "6e0d48a130f7c2606e2352178b2276a21e05ddec930235169018c28e681f97d6"
+  }
+}

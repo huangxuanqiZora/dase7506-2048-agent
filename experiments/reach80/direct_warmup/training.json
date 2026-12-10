@@ -1,0 +1,103 @@
+{
+  "parent_sha256": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+  "args": {
+    "parent": "experiments\\distill_afterstate\\best.pt",
+    "data": [
+      "experiments\\distill_inputs\\train.npz"
+    ],
+    "out": "experiments\\reach80\\direct_warmup",
+    "epochs": 8,
+    "records": 220000,
+    "updates": 180,
+    "lr": 0.00015,
+    "batch": 256,
+    "dev_games": 24,
+    "resume": null
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "episode_count": 24,
+      "mean_score": 7276.333333333333,
+      "median_score": 7050.0,
+      "max_tile": 1024,
+      "reach_2048_rate": 0,
+      "truncation_rate": 0,
+      "no_op_rate": 0.0
+    },
+    {
+      "epoch": 2,
+      "episode_count": 24,
+      "mean_score": 7113.666666666667,
+      "median_score": 6306.0,
+      "max_tile": 1024,
+      "reach_2048_rate": 0,
+      "truncation_rate": 0,
+      "no_op_rate": 0.0
+    },
+    {
+      "epoch": 3,
+      "episode_count": 24,
+      "mean_score": 10372.833333333334,
+      "median_score": 8468.0,
+      "max_tile": 2048,
+      "reach_2048_rate": 0.041666666666666664,
+      "truncation_rate": 0,
+      "no_op_rate": 0.0
+    },
+    {
+      "epoch": 4,
+      "episode_count": 24,
+      "mean_score": 14586.333333333334,
+      "median_score": 16094.0,
+      "max_tile": 2048,
+      "reach_2048_rate": 0.25,
+      "truncation_rate": 0,
+      "no_op_rate": 0.0
+    },
+    {
+      "epoch": 5,
+      "episode_count": 24,
+      "mean_score": 9657.166666666666,
+      "median_score": 7180.0,
+      "max_tile": 2048,
+      "reach_2048_rate": 0.041666666666666664,
+      "truncation_rate": 0,
+      "no_op_rate": 0.0
+    },
+    {
+      "epoch": 6,
+      "episode_count": 24,
+      "mean_score": 10297.5,
+      "median_score": 7424.0,
+      "max_tile": 2048,
+      "reach_2048_rate": 0.08333333333333333,
+      "truncation_rate": 0,
+      "no_op_rate": 0.0
+    },
+    {
+      "epoch": 7,
+      "episode_count": 24,
+      "mean_score": 11438.333333333334,
+      "median_score": 11886.0,
+      "max_tile": 2048,
+      "reach_2048_rate": 0.041666666666666664,
+      "truncation_rate": 0,
+      "no_op_rate": 0.0
+    },
+    {
+      "epoch": 8,
+      "episode_count": 24,
+      "mean_score": 10788.166666666666,
+      "median_score": 10096.0,
+      "max_tile": 2048,
+      "reach_2048_rate": 0.08333333333333333,
+      "truncation_rate": 0,
+      "no_op_rate": 0.0
+    }
+  ],
+  "dataset_sha256": {
+    "experiments\\distill_inputs\\train.npz": "a1abda571e09371bd0b25bdd65f427e5eabcbe951b5a8005864e2910b1e59099"
+  },
+  "gpu": "NVIDIA GeForce RTX 5070"
+}

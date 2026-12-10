@@ -1,0 +1,29 @@
+{
+  "args": {
+    "td": "experiments\\reach80\\td_dev_snapshot_131072.pt",
+    "out": "experiments\\reach80\\td_qwen_mid",
+    "parent": "experiments\\distill_afterstate\\best.pt",
+    "data": [
+      "experiments\\reach80\\td_demo\\train.npz",
+      "experiments\\reach80\\direct_dagger_labels\\train.npz"
+    ],
+    "updates": 192
+  },
+  "input_sha256": {
+    "experiments\\reach80\\td_demo\\train.npz": "b87478165404652c44c55ffce5ffded8ab99b6c7d1956f3e6dafa0cad48ee416",
+    "experiments\\reach80\\direct_dagger_labels\\train.npz": "810336fc50ed6deec4e46e74d0cbf15f810f2317dd0d17d176ba6b97e981f2e0"
+  },
+  "td_sha256": "df9a94eaf444a44443f2b7b6e47f4049eedc5ea77d4ed8cf4af2f7992b65c99b",
+  "parent_sha256": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+  "policy_sha256": "c5168d81825061e25709b3ba87b1bcce4ff16587bffbb768f0b00092eb4524d6",
+  "cuda_device": "NVIDIA GeForce RTX 5070",
+  "development": {
+    "episode_count": 64,
+    "mean_score": 41895.4375,
+    "median_score": 45700.0,
+    "max_tile": 4096,
+    "reach_2048_rate": 0.953125,
+    "truncation_rate": 0.828125,
+    "no_op_rate": 0.0
+  }
+}

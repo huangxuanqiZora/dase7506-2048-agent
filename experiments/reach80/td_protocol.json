@@ -1,0 +1,24 @@
+{
+  "purpose": "Additional single-move TD continuation, independent of the frozen search experiment",
+  "training_seeds": [
+    120000,
+    259999
+  ],
+  "development_seeds": [
+    76000,
+    76063
+  ],
+  "confirmation_seeds": [
+    79000,
+    79095
+  ],
+  "new_test_seeds": [
+    95000,
+    95199
+  ],
+  "max_steps": 2000,
+  "metric": "reached_2048 at any point",
+  "baseline": "unchanged original deployment; both evaluated anew on the second test if a no-search candidate qualifies",
+  "selection": "Select by development reach, then require >=80% in independent confirmation before single-move comparison. No tuning on either formal test.",
+  "inference": "one deterministic afterstate per direction, no future random tile or second player move"
+}

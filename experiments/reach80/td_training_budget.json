@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-12-09T22:02:56.609595+00:00",
+  "prior_plan": "td_protocol.json",
+  "first_training_block": [
+    120000,
+    259999
+  ],
+  "optional_training_extension": [
+    260000,
+    2119999
+  ],
+  "reason": "Allow iterative local GPU self-play if the first training block is insufficient; reserve all seeds before choosing a checkpoint",
+  "unchanged_confirmation": [
+    79000,
+    79095
+  ],
+  "unchanged_test": [
+    95000,
+    95199
+  ]
+}

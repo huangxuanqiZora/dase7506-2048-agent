@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-12-09T22:09:19.233615+00:00",
+  "single_step_models": [
+    "GPU TD greedy value ranking",
+    "the previous deployed Qwen block fine-tuned on the TD model's one-move features"
+  ],
+  "qwen_training_boards": [
+    "experiments/reach80/td_demo/train.npz",
+    "experiments/reach80/direct_dagger_labels/train.npz"
+  ],
+  "inputs": "four learned n-tuple contributions, immediate merge, first-2048 training bonus and the learned Qwen row prior",
+  "selection": "Best dev attainment among frozen Qwen students, then verify on the 96 confirmation seeds. A qualifying Qwen student is the primary comparison to the original deployed Qwen. Independently report its greedy TD teacher.",
+  "evaluation": "Original published model, qualified single-step models and optional fixed search reference on the same 200 test seeds (95000..95199); each rollout goes to terminal or 2000 moves. Retries of a test score cannot select a checkpoint."
+}

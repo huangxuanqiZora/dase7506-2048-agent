@@ -1,0 +1,18 @@
+{
+  "parent": "experiments\\distill_afterstate\\best.pt",
+  "parent_sha256": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+  "device": "NVIDIA GeForce RTX 5070",
+  "optimization": "CUDA BF16 AdamW, FP64 ridge calibration, FP32 export",
+  "seed": 701,
+  "rows": 65536,
+  "proxy_target": "src.distill_teacher.line_values",
+  "optimizer_steps": 384,
+  "row_training_game_seeds": [],
+  "parameters": 14922241,
+  "relative_down_projection_change": 0.07306543737649918,
+  "mean_absolute_error": 0.6332535743713379,
+  "median_absolute_error": 0.375,
+  "max_absolute_error": 8.125,
+  "table_sha256": "1569b493b36a809a81246f9e4063ce3a10be2b4984a515a100ca00f482908f43",
+  "checkpoint_sha256": "5dad77fe84848137f5ecbd9fd69a8fb88e931c51436d50335f000dc786e82ce3"
+}

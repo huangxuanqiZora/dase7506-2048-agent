@@ -1,0 +1,23 @@
+{
+  "parent_table_sha256": "1569b493b36a809a81246f9e4063ce3a10be2b4984a515a100ca00f482908f43",
+  "row_sha256": "0b86f7646e701dfe72ae43d5ab5b33d23f2b1d8906b203a2f8578bf4f81848a0",
+  "residual_sha256": "a39111b5bc7a119e761369d15e1e5d07979aa9865b79c3c0d175e74e3b39f41d",
+  "seed_range": [
+    71536,
+    72495
+  ],
+  "train_rows": 97997,
+  "validation_rows": 17430,
+  "game_count": 960,
+  "successes": 662,
+  "regularizer": 0.03,
+  "evaluation_log_loss": 0.6095966100692749,
+  "gain": 1000,
+  "game_cap": 2000,
+  "behavior_depth": 2,
+  "optimizer_steps": 1000,
+  "rng": 702,
+  "device": "NVIDIA GeForce RTX 5070",
+  "objective": "binary cross entropy on reaching 2048 before terminal or cap",
+  "sample_stride": 8
+}

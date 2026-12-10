@@ -1,0 +1,41 @@
+{
+  "before": {
+    "path": "experiments/reach80/td_before.json",
+    "sha256": "72ad9cdd26199171b8fef2ba1d1d8cee6d13471ea7af8d7ffc14f293611d69b1",
+    "games": 200,
+    "reached": 61,
+    "rate": 0.305,
+    "rate_wilson_ci95": [
+      0.2453641563073518,
+      0.3719855209797817
+    ],
+    "mean_score": 18171.9,
+    "mean_steps": 1023.305,
+    "truncated": 1
+  },
+  "after": {
+    "path": "experiments/reach80/td_after.json",
+    "sha256": "a6d7937c4c0e37adb18367d19cfff7044533e804d773d735c88e38a85bdf4496",
+    "games": 200,
+    "reached": 182,
+    "rate": 0.91,
+    "rate_wilson_ci95": [
+      0.8622342812328362,
+      0.9423125511378062
+    ],
+    "mean_score": 39332.56,
+    "mean_steps": 1844.39,
+    "truncated": 133
+  },
+  "target": 0.8,
+  "achieved": true,
+  "improvement_percentage_points": 60.5,
+  "paired_bootstrap_ci95_percentage_points": [
+    52.5,
+    68.0
+  ],
+  "both_success": 53,
+  "gained": 129,
+  "lost": 8,
+  "neither": 10
+}

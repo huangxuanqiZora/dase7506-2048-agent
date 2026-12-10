@@ -1,0 +1,39 @@
+{
+  "task": "GPU continuation from the released board model for 2048 attainment",
+  "created_utc": "2026-12-09T21:50:19.545729+00:00",
+  "primary_metric": "fraction of episodes reaching a tile >=2048",
+  "target": 0.8,
+  "max_steps": 2000,
+  "test_episodes": 200,
+  "episode_splits_inclusive": {
+    "new_training_episodes": [
+      70000,
+      74999
+    ],
+    "development": [
+      76000,
+      76063
+    ],
+    "confirmation": [
+      77000,
+      77095
+    ],
+    "test": [
+      91000,
+      91199
+    ]
+  },
+  "environment": "unchanged project TileEnv, ordinary random spawns, one game per seed and full game to death or cap",
+  "primary_comparison": "existing deployed FP32 policy versus frozen new policy on identical fresh test seeds",
+  "selection": "Evaluate candidates on development. Prefer a one-move policy if its development and confirmation rates are at least 90%. Otherwise prefer the highest development attainment, using more games on the separate confirmation split before freezing. Tie break by lower inference cost. Freeze model weights, inference parameters and search budget before opening test outcomes.",
+  "inference_ablations": "Report one-move trained model separately from any learned value plus lookahead policy. For the value route, also compare same-depth pre-fine-tuning value and heuristic target where available.",
+  "statistics": "Wilson 95% for each binomial success rate, paired bootstrap for the difference and counts of newly successful / lost successes. Target is an observed 80% on the test set. Intervals cover game seeds for the frozen models.",
+  "preserved_sha256": {
+    "results/models/distilled_2048/policy.pt": "4c415db4d5439e4327fddf22d5b87d1f6fcae56a028d99eb175f80b54fe67de0",
+    "experiments/distill_afterstate/best.pt": "633c0dc050c77f8067c39d5be4fb8e660dc20d9485ad3d77a04e451c22ea998c",
+    "experiments/distill_afterstate/training.json": "970e37a6ba446469c5a959c2c214f0c97c0f12c1d980375a5cef2508299ecde1",
+    "experiments/distill_benchmark/student.json": "d727d0f33087b5a3297d1672921ef6e8d436a5e24f347d971e59f47835093651",
+    "experiments/distill_benchmark/release.json": "aa26ff650786aae9b4dca7be406dc4d204f488105f584eaac263639f29ace69f"
+  },
+  "older_release_checks": 13
+}
